@@ -91,9 +91,14 @@ def benchmark_streamer(model, wav: np.ndarray, device: torch.device, num_frames:
 
     streamer = DemucsStreamer(model, dry=0.0, num_frames=num_frames)
     stride = streamer.stride
+    frame_length = streamer.frame_length
+    resample_lookahead = streamer.resample_lookahead
     total_length = streamer.total_length
     chunk_dur_s = stride / 16000.0
-    algo_lookahead_ms = (total_length / 16000.0) * 1000.0
+    frame_context_ms = (frame_length / 16000.0) * 1000.0
+    resample_lookahead_ms = (resample_lookahead / 16000.0) * 1000.0
+    total_input_buffer_window_ms = (total_length / 16000.0) * 1000.0
+    extra_buffer_beyond_chunk_ms = ((total_length - stride) / 16000.0) * 1000.0
 
     # Pad to multiple of stride
     n_chunks = len(wav) // stride
@@ -131,15 +136,19 @@ def benchmark_streamer(model, wav: np.ndarray, device: torch.device, num_frames:
         "num_frames": num_frames,
         "chunk_samples": int(stride),
         "chunk_duration_ms": round(chunk_dur_s * 1000.0, 2),
-        "algorithmic_window_samples": int(total_length),
-        "algorithmic_lookahead_ms": round(algo_lookahead_ms, 2),
+        "frame_context_samples": int(frame_length),
+        "frame_context_window_ms": round(frame_context_ms, 2),
+        "resample_lookahead_samples": int(resample_lookahead),
+        "resample_lookahead_ms": round(resample_lookahead_ms, 2),
+        "total_input_buffer_samples": int(total_length),
+        "total_input_buffer_window_ms": round(total_input_buffer_window_ms, 2),
+        "extra_buffer_beyond_chunk_ms": round(extra_buffer_beyond_chunk_ms, 2),
         "n_chunks_timed": len(chunk_times_ms),
         "total_audio_sec": round(n_chunks * chunk_dur_s, 3),
         "mean_chunk_latency_ms": round(mean_ms, 3),
         "median_chunk_latency_ms": round(float(np.median(chunk_times_ms)), 3),
         "p95_chunk_latency_ms": round(p95_ms, 3),
         "streaming_rtf": round((mean_ms / 1000.0) / chunk_dur_s, 5),
-        "p95_end_to_end_latency_ms": round(algo_lookahead_ms + p95_ms, 2),
         "peak_gpu_vram_mb": round(float(peak_vram_mb), 2) if peak_vram_mb is not None else None,
     }
 

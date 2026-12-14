@@ -7,12 +7,12 @@ This directory contains the complete project documentation, **Phase 6A/6B academ
 ## Latest Phase 6A & Phase 6B Entry Points (ChatGPT / Reviewer Quick Access)
 
 - **Last Updated:** 2026-12-14 | **Repository:** `yilmazyavuzselim/Speech-Enchantment` (`main`)
-- **Revised Academic Manuscript (Phase 6B, 10 pages, 36 verified references):**
+- **Revised Academic Manuscript (Phase 6B Consistency-Audited, 11 pages, 36 verified references: 35 peer-reviewed + 1 arXiv preprint):**
   - [manuscript/Speech_Enhancement_Revised_Academic_Article.md](manuscript/Speech_Enhancement_Revised_Academic_Article.md) (Markdown summary + core tables)
   - [manuscript/Speech_Enhancement_Revised_Academic_Article.docx](manuscript/Speech_Enhancement_Revised_Academic_Article.docx) (Editable IEEE Access Word layout)
-  - [manuscript/Speech_Enhancement_Revised_Academic_Article.pdf](manuscript/Speech_Enhancement_Revised_Academic_Article.pdf) (10-page PDF export)
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.pdf](manuscript/Speech_Enhancement_Revised_Academic_Article.pdf) (11-page PDF export)
 - **Phase 6B — Non-Training Multi-Metric, Streaming RTF & Modern Model Experiments:**
-  - [Phase_6B/README.md](Phase_6B/README.md) | [Phase_6B/Phase_6B_Final_Report.md](Phase_6B/Phase_6B_Final_Report.md) | [Phase_6B/reports/Phase_6B_Final_Report.docx](Phase_6B/reports/Phase_6B_Final_Report.docx)
+  - [Phase_6B/README.md](Phase_6B/README.md) | [Phase_6B/Phase_6B_Final_Report.md](Phase_6B/Phase_6B_Final_Report.md) | [Phase_6B/Phase_6B_Final_Consistency_Audit.md](Phase_6B/Phase_6B_Final_Consistency_Audit.md) | [Phase_6B/reports/Phase_6B_Final_Report.docx](Phase_6B/reports/Phase_6B_Final_Report.docx)
   - **Key CSVs ($N=824$):** [metrics_summary.csv](Phase_6B/experiments/metrics_summary.csv) | [si_sdr_results.csv](Phase_6B/experiments/si_sdr_results.csv) | [dnsmos_results.csv](Phase_6B/experiments/dnsmos_results.csv) | [modern_models_comparison.csv](Phase_6B/experiments/modern_models_comparison.csv) | [inference_benchmark.csv](Phase_6B/experiments/inference_benchmark.csv) | [error_analysis.csv](Phase_6B/experiments/error_analysis.csv) | [per_utterance_metrics.csv](Phase_6B/experiments/per_utterance_metrics.csv)
   - **Key JSONs:** [experiment_summary.json](Phase_6B/data/experiment_summary.json) | [experiment_config.json](Phase_6B/data/experiment_config.json) | [environment_info.json](Phase_6B/data/environment_info.json)
   - **2021–2026 Literature Review:** [Phase_6B/literature/literature_review.md](Phase_6B/literature/literature_review.md)
@@ -20,18 +20,18 @@ This directory contains the complete project documentation, **Phase 6A/6B academ
 - **Phase 6A — Stage 1 Academic Revision & Stage 2 Training Feasibility Plan:**
   - [Phase_6A/Stage1_Final_Report.md](Phase_6A/Stage1_Final_Report.md) | [Phase_6A/Stage2_Feasibility_Report.md](Phase_6A/Stage2_Feasibility_Report.md) | [Phase_6A/Professor_Feedback_Compliance_Matrix.md](Phase_6A/Professor_Feedback_Compliance_Matrix.md)
 
-### Snapshot of Latest Verified Results ($N = 824$ VoiceBank-DEMAND, Two Fixed Speakers `p232` & `p257`)
+### Snapshot of Latest Verified Results ($N = 824$ VoiceBank-DEMAND, Two Fixed Speakers `p232` & `p257`, Unbiased Sample SD `ddof=1`)
 
 | System | Causal | PESQ | STOI | SI-SDR (dB) | DNSMOS SIG | DNSMOS BAK | DNSMOS OVRL |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Noisy Input | — | 1.9719 | 0.9211 | 8.4438 | 3.3226 | 3.1181 | 2.6866 |
-| Spectral Gating | No | 1.4232 | 0.8234 | 5.3206 | 2.9304 | 3.9414 | 2.6456 |
-| DNS48 Zero-Shot | Yes | 2.5203 | 0.9300 | 18.2466 | 3.3718 | 4.0554 | 3.1139 |
-| **DNS48 Fine-Tuned (Ep 14)** | **Yes** | **2.9180** | **0.9480** | **18.3581** | **3.5044** | **3.9900** | **3.1910** |
-| DeepFilterNet3 (48k→16k) | Yes | *(Lit: 3.17)* | 0.9286 | 17.6010 | 3.4432 | 4.0986 | 3.1951 |
-| MetricGAN+ (28-spk VB) | No | *(Lit: 3.15)* | 0.9318 | 8.5684 | 3.2649 | 3.9286 | 2.9621 |
+| Noisy Input | — | 1.9719 ± 0.7536 | 0.9211 ± 0.0710 | 8.4438 ± 5.6183 | 3.3226 | 3.1181 | 2.6866 |
+| Spectral Gating | No | 1.4232 ± 0.2850 | 0.8234 ± 0.0655 | 5.3206 ± 2.6189 | 2.9304 | 3.9414 | 2.6456 |
+| DNS48 Zero-Shot | Yes | 2.5203 ± 0.6261 | 0.9300 ± 0.0639 | 18.2466 ± 2.9808 | 3.3718 | 4.0554 | 3.1139 |
+| **DNS48 Fine-Tuned (Ep 14)** | **Yes** | **2.9180 ± 0.6487** | **0.9480 ± 0.0507** | **18.3581 ± 3.4079** | **3.5044** | **3.9900** | **3.1910** |
+| DeepFilterNet3 (`16→48→16k`) | Yes | N/A (not local) | 0.9286 ± 0.0615 | 17.6010 ± 3.3838 | 3.4432 | 4.0986 | 3.1951 |
+| MetricGAN+ (`16k, 28-spk`) | No | N/A (not local) | 0.9318 ± 0.0578 | 8.5684 ± 3.8237 | 3.2649 | 3.9286 | 2.9621 |
 
-**Hardware RTF (`best_val_pesq.th`):** Offline GPU `0.0154` (RTX 4060), Offline CPU `0.2597` (i7-13700H), 16 ms 1-Frame Streaming GPU `0.8678` (P95 `27.85 ms`, lookahead `41.31 ms`), 16 ms Streaming CPU `2.9354` (non-real-time).
+**Hardware RTF (`best_val_pesq.th`, `RTF = processing_time / audio_duration`):** Offline GPU `0.0154` (RTX 4060), Offline CPU `0.2597` (i7-13700H), 16.0 ms 1-Frame Streaming GPU `0.8678` (P95 `27.85 ms`; total input buffer window `41.31 ms` = `37.31 ms` context + `4.00 ms` resample lookahead), 16.0 ms Streaming CPU `2.9354` (non-real-time).
 
 ---
 
@@ -58,7 +58,7 @@ This directory contains the complete project documentation, **Phase 6A/6B academ
 | **10** | Phase 3A-QA — Independent QA Audit of Phase 3A | [10_Independent_QA_Audit_Phase_3A_Report.md](10_Independent_QA_Audit_Phase_3A_Report.md) | `Independent_QA_Audit_Phase_3A_Report.docx` | Independent audit verifying windowing math, absence of data leakage, spectral gating failure analysis on non-stationary noise, and baseline metric reproducibility (Verdict: APPROVED). |
 | **11** | Phase 3B — Demucs dns48 Fine-Tuning | [11_Phase_3B_Demucs_FineTuning_Final_Report.md](11_Phase_3B_Demucs_FineTuning_Final_Report.md) | `Phase_3B_Demucs_FineTuning_Final_Report.docx` | 15-epoch fine-tuning of Demucs dns48 on Google Colab NVIDIA L4 GPU (lr=5e-5, batch_size=16, grad_clip=5.0), improving validation PESQ from 2.0691 (Epoch 0) to 2.5691 (Epoch 14, best_val_pesq.th). |
 | **12** | Phase 3C — Independent Training QA Audit | [12_Independent_QA_Audit_Phase_3C_Training_Report.md](12_Independent_QA_Audit_Phase_3C_Training_Report.md) | `Independent_QA_Audit_Phase_3C_Training_Report.docx` | Independent verification of trainer loop, single application of 0.1 STFT loss weights, persistent Google Drive checkpoints (best_val_pesq.th Epoch 14, best_val_loss.th Epoch 9, checkpoint.th Epoch 15), and test-set protection (Verdict: APPROVED). |
-| **13** | Phase 4 — Official Test-Set Evaluation | [13_Phase_4_Official_Test_Set_Evaluation_Final_Report.md](13_Phase_4_Official_Test_Set_Evaluation_Final_Report.md) | `Phase_4_Official_Test_Set_Evaluation_Final_Report.docx` | Evaluation of best_val_pesq.th (Epoch 14) on all 824 official test utterances (speakers p232 & p257), achieving 2.9180 ± 0.6483 PESQ (median 3.0316, +0.3977 over Zero-Shot, +0.9461 over Noisy) and 0.9480 ± 0.0507 STOI. |
+| **13** | Phase 4 — Official Test-Set Evaluation | [13_Phase_4_Official_Test_Set_Evaluation_Final_Report.md](13_Phase_4_Official_Test_Set_Evaluation_Final_Report.md) | `Phase_4_Official_Test_Set_Evaluation_Final_Report.docx` | Evaluation of best_val_pesq.th (Epoch 14) on all 824 official test utterances (speakers p232 & p257), achieving 2.9180 ± 0.6483 PESQ (historical `ddof=0` SD; unified `ddof=1` SD is 0.6487 in Phase 6B) and 0.9480 ± 0.0507 STOI. |
 | **14** | Phase 4C — Independent Final Test Evaluation Audit | [14_Independent_QA_Audit_Phase_4C_Final_Test_Evaluation_Report.md](14_Independent_QA_Audit_Phase_4C_Final_Test_Evaluation_Report.md) | `Independent_QA_Audit_Phase_4C_Final_Test_Evaluation_Report.docx` | Independent audit confirming Epoch 14 checkpoint provenance, non-destructive reuse of Phase 3A baselines, exact metric reproducibility across all 824 utterances, and code-level root cause of Stage 2 float32 vs Phase 3A/4 PCM_16 quantization on p232_001.wav (Verdict: APPROVED). |
 | **15** | Phase 4D-Plan — Statistical Analysis Plan (SAP) | [15_Statistical_Analysis_Plan_SAP_Proposal.md](15_Statistical_Analysis_Plan_SAP_Proposal.md) | `Statistical_Analysis_Plan_SAP_Proposal.docx` | Pre-execution statistical protocol defining paired comparisons (N = 824), non-parametric assumptions, symmetry diagnostics, effect sizes, Holm-Bonferroni / Benjamini-Hochberg adjustments, and practical significance thresholds. |
 | **16** | Phase 4D — Formal Statistical Hypothesis Testing & Effect-Size Report | [16_Phase_4D_Statistical_Analysis_Final_Report.md](16_Phase_4D_Statistical_Analysis_Final_Report.md) | `Phase_4D_Statistical_Analysis_Final_Report.docx` | Execution and QA verification of Paired Sign Test (p_Holm = 2.42e-139 PESQ, 3.72e-81 STOI), Wilcoxon Signed-Rank Test, Paired t-test, symmetry diagnostics, speaker-stratified 10,000-resample bootstrap 95% CIs, and non-overlapping exploratory operational threshold categories. |

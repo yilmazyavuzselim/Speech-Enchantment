@@ -2,7 +2,7 @@
 
 This folder contains all reproducible **non-training** experimental artifacts, scripts, CSV/JSON datasets, publication figures, and reports executed in Phase 6B using the unmodified Epoch 14 fine-tuned Causal Demucs checkpoint (`best_val_pesq.th`).
 
-- **Main Report:** [Phase_6B_Final_Report.md](Phase_6B_Final_Report.md) | [Phase_6B_Final_Report.docx](reports/Phase_6B_Final_Report.docx)
+- **Main Report & Audit:** [Phase_6B_Final_Report.md](Phase_6B_Final_Report.md) | [Phase_6B_Final_Consistency_Audit.md](Phase_6B_Final_Consistency_Audit.md) | [Phase_6B_Final_Report.docx](reports/Phase_6B_Final_Report.docx)
 - **Structured Experiment CSVs:**
   - [metrics_summary.csv](experiments/metrics_summary.csv) — PESQ, STOI, SI-SDR, DNSMOS P.835 summary across 4 core conditions ($N=824$)
   - [per_utterance_metrics.csv](experiments/per_utterance_metrics.csv) — All 3,296 per-utterance rows (824 × 4 conditions)

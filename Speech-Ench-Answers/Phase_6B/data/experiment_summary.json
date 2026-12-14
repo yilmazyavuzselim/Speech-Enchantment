@@ -8,6 +8,7 @@
     {
       "condition": "noisy",
       "n_utterances": 824,
+      "sd_ddof": 1,
       "pesq_mean": 1.9719,
       "pesq_std": 0.7536,
       "pesq_median": 1.7986,
@@ -20,7 +21,9 @@
       "si_sdr_min_db": -3.1235,
       "si_sdr_max_db": 17.0967,
       "dnsmos_sig_mean": 3.3226,
+      "dnsmos_sig_std": 0.5612,
       "dnsmos_bak_mean": 3.1181,
+      "dnsmos_bak_std": 0.77,
       "dnsmos_ovrl_mean": 2.6866,
       "dnsmos_ovrl_std": 0.5455,
       "dnsmos_ovrl_median": 2.8325
@@ -28,6 +31,7 @@
     {
       "condition": "spectral_gating",
       "n_utterances": 824,
+      "sd_ddof": 1,
       "pesq_mean": 1.4232,
       "pesq_std": 0.285,
       "pesq_median": 1.3502,
@@ -40,7 +44,9 @@
       "si_sdr_min_db": -4.2702,
       "si_sdr_max_db": 12.4606,
       "dnsmos_sig_mean": 2.9304,
+      "dnsmos_sig_std": 0.3042,
       "dnsmos_bak_mean": 3.9414,
+      "dnsmos_bak_std": 0.2274,
       "dnsmos_ovrl_mean": 2.6456,
       "dnsmos_ovrl_std": 0.3208,
       "dnsmos_ovrl_median": 2.6922
@@ -48,6 +54,7 @@
     {
       "condition": "dns48_zeroshot",
       "n_utterances": 824,
+      "sd_ddof": 1,
       "pesq_mean": 2.5203,
       "pesq_std": 0.6261,
       "pesq_median": 2.5263,
@@ -60,7 +67,9 @@
       "si_sdr_min_db": 5.62,
       "si_sdr_max_db": 26.2182,
       "dnsmos_sig_mean": 3.3718,
+      "dnsmos_sig_std": 0.2162,
       "dnsmos_bak_mean": 4.0554,
+      "dnsmos_bak_std": 0.1188,
       "dnsmos_ovrl_mean": 3.1139,
       "dnsmos_ovrl_std": 0.2333,
       "dnsmos_ovrl_median": 3.1566
@@ -68,6 +77,7 @@
     {
       "condition": "dns48_finetuned",
       "n_utterances": 824,
+      "sd_ddof": 1,
       "pesq_mean": 2.918,
       "pesq_std": 0.6487,
       "pesq_median": 3.0316,
@@ -80,7 +90,9 @@
       "si_sdr_min_db": 6.5867,
       "si_sdr_max_db": 28.1167,
       "dnsmos_sig_mean": 3.5044,
+      "dnsmos_sig_std": 0.1568,
       "dnsmos_bak_mean": 3.99,
+      "dnsmos_bak_std": 0.1819,
       "dnsmos_ovrl_mean": 3.191,
       "dnsmos_ovrl_std": 0.1993,
       "dnsmos_ovrl_median": 3.2251
@@ -131,5 +143,6 @@
       "degraded_count": 211,
       "improved_pct": 74.39
     }
-  }
+  },
+  "sd_convention": "Unbiased sample standard deviation (ddof=1, N-1=823). Historical Phase 4 JSON summaries used population SD (ddof=0, N=824), differing by sqrt(824/823) (~0.0001-0.0004)."
 }
