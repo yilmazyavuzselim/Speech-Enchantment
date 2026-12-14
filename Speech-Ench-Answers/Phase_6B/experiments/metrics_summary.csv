@@ -1,0 +1,5 @@
+condition,n_utterances,pesq_mean,pesq_std,pesq_median,stoi_mean,stoi_std,stoi_median,si_sdr_mean_db,si_sdr_std_db,si_sdr_median_db,si_sdr_min_db,si_sdr_max_db,dnsmos_sig_mean,dnsmos_bak_mean,dnsmos_ovrl_mean,dnsmos_ovrl_std,dnsmos_ovrl_median
+noisy,824,1.9719,0.7536,1.7986,0.9211,0.071,0.9403,8.4438,5.6183,7.3856,-3.1235,17.0967,3.3226,3.1181,2.6866,0.5455,2.8325
+spectral_gating,824,1.4232,0.285,1.3502,0.8234,0.0655,0.832,5.3206,2.6189,5.017,-4.2702,12.4606,2.9304,3.9414,2.6456,0.3208,2.6922
+dns48_zeroshot,824,2.5203,0.6261,2.5263,0.93,0.0639,0.9476,18.2466,2.9808,18.3888,5.62,26.2182,3.3718,4.0554,3.1139,0.2333,3.1566
+dns48_finetuned,824,2.918,0.6487,3.0316,0.948,0.0507,0.9645,18.3581,3.4079,18.4782,6.5867,28.1167,3.5044,3.99,3.191,0.1993,3.2251

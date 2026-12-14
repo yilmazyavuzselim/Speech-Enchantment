@@ -1,10 +1,41 @@
-# Speech-Ench Answers — AI-Accessible Technical Reports & Independent QA Audits
+# Speech-Ench Answers — AI-Accessible Technical Reports, Phase 6A/6B Experiments & Manuscript
 
-This directory contains the complete chronological collection of **18 Engineering Reports, Architectural Reviews, Independent QA Audits, Statistical Analysis Reports, and Final Repository Verification Reports** originally authored as Microsoft Word (`.docx`) documents in `Speech-Ench Answers`, converted into structured **GitHub-Flavored Markdown (`.md`)** and **machine-readable JSON (`reports_index.json`)** so that AI agents, LLMs, and human reviewers can inspect every phase directly on GitHub.
+This directory contains the complete project documentation, **Phase 6A/6B academic revisions and non-training experiments**, structured **CSV/JSON datasets**, **reproducible Python scripts**, **publication figures**, and the **revised academic manuscript** (`DOCX`, `PDF`, `MD`), alongside all **18 historical engineering & independent QA reports** (Phases 1A–5B).
 
 ---
 
-## Quick AI Ingestion Entry Points
+## Latest Phase 6A & Phase 6B Entry Points (ChatGPT / Reviewer Quick Access)
+
+- **Last Updated:** 2026-12-14 | **Repository:** `yilmazyavuzselim/Speech-Enchantment` (`main`)
+- **Revised Academic Manuscript (Phase 6B, 10 pages, 36 verified references):**
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.md](manuscript/Speech_Enhancement_Revised_Academic_Article.md) (Markdown summary + core tables)
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.docx](manuscript/Speech_Enhancement_Revised_Academic_Article.docx) (Editable IEEE Access Word layout)
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.pdf](manuscript/Speech_Enhancement_Revised_Academic_Article.pdf) (10-page PDF export)
+- **Phase 6B — Non-Training Multi-Metric, Streaming RTF & Modern Model Experiments:**
+  - [Phase_6B/README.md](Phase_6B/README.md) | [Phase_6B/Phase_6B_Final_Report.md](Phase_6B/Phase_6B_Final_Report.md) | [Phase_6B/reports/Phase_6B_Final_Report.docx](Phase_6B/reports/Phase_6B_Final_Report.docx)
+  - **Key CSVs ($N=824$):** [metrics_summary.csv](Phase_6B/experiments/metrics_summary.csv) | [si_sdr_results.csv](Phase_6B/experiments/si_sdr_results.csv) | [dnsmos_results.csv](Phase_6B/experiments/dnsmos_results.csv) | [modern_models_comparison.csv](Phase_6B/experiments/modern_models_comparison.csv) | [inference_benchmark.csv](Phase_6B/experiments/inference_benchmark.csv) | [error_analysis.csv](Phase_6B/experiments/error_analysis.csv) | [per_utterance_metrics.csv](Phase_6B/experiments/per_utterance_metrics.csv)
+  - **Key JSONs:** [experiment_summary.json](Phase_6B/data/experiment_summary.json) | [experiment_config.json](Phase_6B/data/experiment_config.json) | [environment_info.json](Phase_6B/data/environment_info.json)
+  - **2021–2026 Literature Review:** [Phase_6B/literature/literature_review.md](Phase_6B/literature/literature_review.md)
+  - **Scripts & Figures:** [Phase_6B/scripts/](Phase_6B/scripts/) | [Phase_6B/figures/](Phase_6B/figures/)
+- **Phase 6A — Stage 1 Academic Revision & Stage 2 Training Feasibility Plan:**
+  - [Phase_6A/Stage1_Final_Report.md](Phase_6A/Stage1_Final_Report.md) | [Phase_6A/Stage2_Feasibility_Report.md](Phase_6A/Stage2_Feasibility_Report.md) | [Phase_6A/Professor_Feedback_Compliance_Matrix.md](Phase_6A/Professor_Feedback_Compliance_Matrix.md)
+
+### Snapshot of Latest Verified Results ($N = 824$ VoiceBank-DEMAND, Two Fixed Speakers `p232` & `p257`)
+
+| System | Causal | PESQ | STOI | SI-SDR (dB) | DNSMOS SIG | DNSMOS BAK | DNSMOS OVRL |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Noisy Input | — | 1.9719 | 0.9211 | 8.4438 | 3.3226 | 3.1181 | 2.6866 |
+| Spectral Gating | No | 1.4232 | 0.8234 | 5.3206 | 2.9304 | 3.9414 | 2.6456 |
+| DNS48 Zero-Shot | Yes | 2.5203 | 0.9300 | 18.2466 | 3.3718 | 4.0554 | 3.1139 |
+| **DNS48 Fine-Tuned (Ep 14)** | **Yes** | **2.9180** | **0.9480** | **18.3581** | **3.5044** | **3.9900** | **3.1910** |
+| DeepFilterNet3 (48k→16k) | Yes | *(Lit: 3.17)* | 0.9286 | 17.6010 | 3.4432 | 4.0986 | 3.1951 |
+| MetricGAN+ (28-spk VB) | No | *(Lit: 3.15)* | 0.9318 | 8.5684 | 3.2649 | 3.9286 | 2.9621 |
+
+**Hardware RTF (`best_val_pesq.th`):** Offline GPU `0.0154` (RTX 4060), Offline CPU `0.2597` (i7-13700H), 16 ms 1-Frame Streaming GPU `0.8678` (P95 `27.85 ms`, lookahead `41.31 ms`), 16 ms Streaming CPU `2.9354` (non-real-time).
+
+---
+
+## Quick AI Ingestion Entry Points (Historical Phases 1A – 5B)
 
 - **[COMPLETE_PROJECT_REPORTS_AI_CONTEXT.md](COMPLETE_PROJECT_REPORTS_AI_CONTEXT.md):** Single consolidated Markdown file containing all 18 reports in chronological order for one-shot LLM / AI agent context ingestion.
 - **[reports_index.json](reports_index.json):** Machine-readable JSON manifest containing structured metadata (`order`, `phase`, `role`, `title`, `summary`, `markdown_file`, and full `content_markdown`) for programmatic RAG / tool access.

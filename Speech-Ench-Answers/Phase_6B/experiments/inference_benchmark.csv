@@ -1,0 +1,5 @@
+mode,device,hardware,chunk_ms,algo_lookahead_ms,n_items,audio_sec,mean_latency_ms,median_latency_ms,p95_latency_ms,rtf,peak_gpu_vram_mb,process_rss_mb
+offline_full_utterance,CUDA,NVIDIA GeForce RTX 4060 Laptop GPU,full_utterance,0.0,100,253.227,39.073,33.24,79.037,0.01543,199.28,1212.39
+streaming_chunk_streamer_1frame,CUDA,NVIDIA GeForce RTX 4060 Laptop GPU,16.0,41.31,625,10.0,13.885,11.588,27.845,0.8678,126.08,1257.17
+offline_full_utterance,CPU,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",full_utterance,0.0,40,97.913,635.733,555.126,1107.965,0.25971,,1500.48
+streaming_chunk_streamer_1frame,CPU,"Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",16.0,41.31,625,10.0,46.967,45.503,81.457,2.93543,,1302.37

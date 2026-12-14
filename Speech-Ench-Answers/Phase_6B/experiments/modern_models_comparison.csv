@@ -1,0 +1,3 @@
+model,causal,n_utterances,stoi_mean,stoi_std,stoi_median,si_sdr_mean_db,si_sdr_std_db,si_sdr_median_db,dnsmos_sig_mean,dnsmos_bak_mean,dnsmos_ovrl_mean,dnsmos_ovrl_std,dnsmos_ovrl_median,protocol_note
+DeepFilterNet3_Causal,Yes,824,0.9286,0.0615,0.9454,17.601,3.3838,17.7296,3.4432,4.0986,3.1951,0.2536,3.2516,Pretrained 48kHz->16kHz resampled; DNS+VB
+MetricGANPlus_NonCausal,No,824,0.9318,0.0578,0.9499,8.5684,3.8237,8.4164,3.2649,3.9286,2.9621,0.299,2.9973,Pretrained SpeechBrain 16kHz; non-causal 28-spk VB-DEMAND
