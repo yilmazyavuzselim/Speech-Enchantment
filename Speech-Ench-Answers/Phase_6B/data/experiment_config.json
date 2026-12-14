@@ -1,0 +1,31 @@
+{
+  "phase": "Phase 6B - Non-Training Experiments and Academic Improvements",
+  "training_performed": false,
+  "checkpoint_modified": false,
+  "checkpoint_file": "best_val_pesq.th",
+  "checkpoint_epoch": 14,
+  "checkpoint_size_bytes": 226478148,
+  "checkpoint_storage_location": "Google Drive: MyDrive/Speech-Enhancement/checkpoints/best_val_pesq.th (cached locally in scratch for read-only inference)",
+  "dataset": {
+    "name": "University of Edinburgh Noisy Speech Database (VoiceBank-DEMAND)",
+    "doi": "10.7488/ds/2117",
+    "license": "CC BY 4.0",
+    "sample_rate_hz": 16000,
+    "channels": 1,
+    "encoding": "PCM_16",
+    "test_utterances": 824,
+    "test_speakers": ["p232", "p257"],
+    "unseen_noises": ["bus", "cafe", "living", "office", "psquare"],
+    "snr_levels_db": [2.5, 7.5, 12.5, 17.5]
+  },
+  "evaluated_conditions": [
+    "noisy",
+    "spectral_gating (noisereduce==3.0.2, stationary=True, n_fft=512, win=512, hop=128, n_std=1.5, prop_decrease=1.0)",
+    "dns48_zeroshot (facebookresearch/denoiser official dns48 pretrained on DNS 2020)",
+    "dns48_finetuned (Epoch 14 best_val_pesq.th, 15-epoch fine-tuning on 26 VCTK speakers, L1 + 0.1*MR-STFT)"
+  ],
+  "metrics": {
+    "intrusive_reference_based": ["Wideband PESQ (ITU-T P.862.2, pesq==0.0.4)", "STOI (pystoi==0.4.1)", "SI-SDR (dB, Le Roux et al. ICASSP 2019)"],
+    "non_intrusive_perceptual_estimate": ["DNSMOS P.835 SIG / BAK / OVRL (Reddy et al. ICASSP 2022, official Microsoft sig_bak_ovr.onnx)"]
+  }
+}
