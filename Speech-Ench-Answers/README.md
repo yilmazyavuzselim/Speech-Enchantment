@@ -1,16 +1,21 @@
-# Speech-Ench Answers — AI-Accessible Technical Reports, Phase 6A/6B Experiments & Manuscript
+# Speech-Ench Answers — AI-Accessible Technical Reports, Phase 6A/6B/7 Experiments & Manuscript
 
-This directory contains the complete project documentation, **Phase 6A/6B academic revisions and non-training experiments**, structured **CSV/JSON datasets**, **reproducible Python scripts**, **publication figures**, and the **revised academic manuscript** (`DOCX`, `PDF`, `MD`), alongside all **18 historical engineering & independent QA reports** (Phases 1A–5B).
+This directory contains the complete project documentation, **Phase 7 Controlled Loss Function Ablation Study**, **Phase 6A/6B academic revisions and non-training experiments**, structured **CSV/JSON datasets**, **reproducible Python scripts**, **publication figures**, and the **revised academic manuscript** (`DOCX`, `PDF`, `MD`), alongside all **18 historical engineering & independent QA reports** (Phases 1A–5B).
 
 ---
 
-## Latest Phase 6A & Phase 6B Entry Points (ChatGPT / Reviewer Quick Access)
+## Latest Phase 7, Phase 6B & Phase 6A Entry Points (ChatGPT / Reviewer Quick Access)
 
-- **Last Updated:** 2026-12-14 | **Repository:** `yilmazyavuzselim/Speech-Enchantment` (`main`)
-- **Revised Academic Manuscript (Phase 6B Consistency-Audited, 11 pages, 36 verified references: 35 peer-reviewed + 1 arXiv preprint):**
-  - [manuscript/Speech_Enhancement_Revised_Academic_Article.md](manuscript/Speech_Enhancement_Revised_Academic_Article.md) (Markdown summary + core tables)
+- **Last Updated:** 2026-12-19 | **Repository:** `yilmazyavuzselim/Speech-Enchantment` (`main`)
+- **Revised Academic Manuscript (Phase 7 Updated & Consistency-Audited, 36 verified references: 35 peer-reviewed + 1 arXiv preprint):**
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.md](manuscript/Speech_Enhancement_Revised_Academic_Article.md) (Markdown summary + core tables including Phase 7 Tables 9–10)
   - [manuscript/Speech_Enhancement_Revised_Academic_Article.docx](manuscript/Speech_Enhancement_Revised_Academic_Article.docx) (Editable IEEE Access Word layout)
-  - [manuscript/Speech_Enhancement_Revised_Academic_Article.pdf](manuscript/Speech_Enhancement_Revised_Academic_Article.pdf) (11-page PDF export)
+  - [manuscript/Speech_Enhancement_Revised_Academic_Article.pdf](manuscript/Speech_Enhancement_Revised_Academic_Article.pdf) (PDF export)
+- **Phase 7 — Controlled Loss Function Ablation Study (`L1 Only` vs. `MR-STFT Only` vs. `Combined Control`):**
+  - [Phase_7/README.md](Phase_7/README.md) | [Phase_7/Phase_7_Final_Report.md](Phase_7/Phase_7_Final_Report.md) | [Phase_7/Phase_7_Final_Consistency_Audit.md](Phase_7/Phase_7_Final_Consistency_Audit.md) | [Phase_7/checkpoints_manifest.md](Phase_7/checkpoints_manifest.md)
+  - **Key CSVs ($N=824$):** [loss_comparison_summary.csv](Phase_7/experiments/loss_comparison_summary.csv) | [per_utterance_metrics.csv](Phase_7/experiments/per_utterance_metrics.csv) | [training_history.csv](Phase_7/experiments/training_history.csv) | [statistical_comparison.csv](Phase_7/experiments/statistical_comparison.csv) | [error_analysis.csv](Phase_7/experiments/error_analysis.csv)
+  - **Key JSONs:** [experiment_summary.json](Phase_7/data/experiment_summary.json) | [experiment_config.json](Phase_7/data/experiment_config.json) | [environment_info.json](Phase_7/data/environment_info.json) | [evaluation_checkpoints_audit.json](Phase_7/data/evaluation_checkpoints_audit.json)
+  - **Scripts & Figures:** [Phase_7/scripts/](Phase_7/scripts/) | [Phase_7/figures/](Phase_7/figures/)
 - **Phase 6B — Non-Training Multi-Metric, Streaming RTF & Modern Model Experiments:**
   - [Phase_6B/README.md](Phase_6B/README.md) | [Phase_6B/Phase_6B_Final_Report.md](Phase_6B/Phase_6B_Final_Report.md) | [Phase_6B/Phase_6B_Final_Consistency_Audit.md](Phase_6B/Phase_6B_Final_Consistency_Audit.md) | [Phase_6B/reports/Phase_6B_Final_Report.docx](Phase_6B/reports/Phase_6B_Final_Report.docx)
   - **Key CSVs ($N=824$):** [metrics_summary.csv](Phase_6B/experiments/metrics_summary.csv) | [si_sdr_results.csv](Phase_6B/experiments/si_sdr_results.csv) | [dnsmos_results.csv](Phase_6B/experiments/dnsmos_results.csv) | [modern_models_comparison.csv](Phase_6B/experiments/modern_models_comparison.csv) | [inference_benchmark.csv](Phase_6B/experiments/inference_benchmark.csv) | [error_analysis.csv](Phase_6B/experiments/error_analysis.csv) | [per_utterance_metrics.csv](Phase_6B/experiments/per_utterance_metrics.csv)

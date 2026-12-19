@@ -1,0 +1,1783 @@
+{
+  "phase": "Phase 7 - Controlled Loss Function Ablation Study",
+  "status": "COMPLETED",
+  "training_summaries": {
+    "l1_only": {
+      "status": "COMPLETED",
+      "arm": "l1_only",
+      "display_name": "Experiment A - L1 Only",
+      "loss_formula": "L_total = L1",
+      "pretrained_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "epochs_completed": 15,
+      "best_val_loss": 0.006768,
+      "best_val_loss_epoch": 11,
+      "best_val_pesq": 2.4227,
+      "best_val_pesq_epoch": 14,
+      "best_val_stoi_at_best_pesq": 0.8731,
+      "peak_gpu_allocated_mb": 4060.24,
+      "peak_gpu_reserved_mb": 4594.0,
+      "total_duration_sec": 5813.49,
+      "total_duration_min": 96.89,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "mrstft_only": {
+      "status": "COMPLETED",
+      "arm": "mrstft_only",
+      "display_name": "Experiment B - MR-STFT Only",
+      "loss_formula": "L_total = 0.1 * L_sc + 0.1 * L_mag",
+      "pretrained_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "epochs_completed": 15,
+      "best_val_loss": 0.084838,
+      "best_val_loss_epoch": 11,
+      "best_val_pesq": 2.5741,
+      "best_val_pesq_epoch": 14,
+      "best_val_stoi_at_best_pesq": 0.8839,
+      "peak_gpu_allocated_mb": 4191.01,
+      "peak_gpu_reserved_mb": 5214.0,
+      "total_duration_sec": 4598.85,
+      "total_duration_min": 76.65,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    },
+    "combined_control": {
+      "status": "COMPLETED",
+      "arm": "combined_control",
+      "display_name": "Experiment C - Combined Control",
+      "loss_formula": "L_total = L1 + 0.1 * L_sc + 0.1 * L_mag",
+      "pretrained_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "epochs_completed": 15,
+      "best_val_loss": 0.091914,
+      "best_val_loss_epoch": 9,
+      "best_val_pesq": 2.5589,
+      "best_val_pesq_epoch": 9,
+      "best_val_stoi_at_best_pesq": 0.8841,
+      "peak_gpu_allocated_mb": 4194.92,
+      "peak_gpu_reserved_mb": 5214.0,
+      "total_duration_sec": 4503.38,
+      "total_duration_min": 75.06,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+    }
+  },
+  "test_set_metrics": {
+    "noisy": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 1.9719,
+          "std": 0.7536,
+          "median": 1.7986,
+          "min": 1.0313,
+          "max": 4.3025,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9211,
+          "std": 0.071,
+          "median": 0.9403,
+          "min": 0.5587,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 8.4438,
+          "std": 5.6183,
+          "median": 7.3856,
+          "min": -3.1235,
+          "max": 17.0967,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.3226,
+          "std": 0.5612,
+          "median": 3.5093,
+          "min": 1.1893,
+          "max": 3.7917,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.1181,
+          "std": 0.77,
+          "median": 3.2887,
+          "min": 1.0974,
+          "max": 4.1684,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 2.6866,
+          "std": 0.5455,
+          "median": 2.8325,
+          "min": 1.0619,
+          "max": 3.457,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 2.1687,
+          "std": 0.7156,
+          "median": 2.116,
+          "min": 1.0883,
+          "max": 4.3025,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.927,
+          "std": 0.068,
+          "median": 0.9489,
+          "min": 0.6869,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 8.45,
+          "std": 5.6373,
+          "median": 7.4302,
+          "min": -0.7432,
+          "max": 17.0212,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.3648,
+          "std": 0.5116,
+          "median": 3.5303,
+          "min": 1.245,
+          "max": 3.783,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.0923,
+          "std": 0.7309,
+          "median": 3.2427,
+          "min": 1.0974,
+          "max": 4.1269,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 2.6893,
+          "std": 0.5165,
+          "median": 2.8203,
+          "min": 1.1096,
+          "max": 3.4315,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 1.7925,
+          "std": 0.7433,
+          "median": 1.5064,
+          "min": 1.0313,
+          "max": 4.1687,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9157,
+          "std": 0.0732,
+          "median": 0.9336,
+          "min": 0.5587,
+          "max": 0.9994,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 8.4382,
+          "std": 5.6074,
+          "median": 7.3409,
+          "min": -3.1235,
+          "max": 17.0967,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.2841,
+          "std": 0.601,
+          "median": 3.4946,
+          "min": 1.1893,
+          "max": 3.7917,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.1416,
+          "std": 0.8042,
+          "median": 3.3438,
+          "min": 1.1052,
+          "max": 4.1684,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 2.6841,
+          "std": 0.5713,
+          "median": 2.8414,
+          "min": 1.0619,
+          "max": 3.457,
+          "failed": 0
+        }
+      }
+    },
+    "dns48_zeroshot": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 2.5203,
+          "std": 0.6261,
+          "median": 2.5266,
+          "min": 1.1491,
+          "max": 3.9548,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.93,
+          "std": 0.0639,
+          "median": 0.9476,
+          "min": 0.5605,
+          "max": 0.9997,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.2466,
+          "std": 2.9808,
+          "median": 18.3888,
+          "min": 5.62,
+          "max": 26.2182,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.3718,
+          "std": 0.2162,
+          "median": 3.4208,
+          "min": 2.1435,
+          "max": 3.7376,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0554,
+          "std": 0.1188,
+          "median": 4.0794,
+          "min": 3.2716,
+          "max": 4.2479,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1139,
+          "std": 0.2333,
+          "median": 3.1566,
+          "min": 1.9938,
+          "max": 3.5283,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 2.6535,
+          "std": 0.5916,
+          "median": 2.6989,
+          "min": 1.2682,
+          "max": 3.9548,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.94,
+          "std": 0.06,
+          "median": 0.9598,
+          "min": 0.7039,
+          "max": 0.9997,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 19.1308,
+          "std": 3.2031,
+          "median": 19.5319,
+          "min": 5.62,
+          "max": 26.2182,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.4338,
+          "std": 0.1636,
+          "median": 3.4626,
+          "min": 2.6243,
+          "max": 3.7347,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0763,
+          "std": 0.1062,
+          "median": 4.0962,
+          "min": 3.4252,
+          "max": 4.2324,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1824,
+          "std": 0.187,
+          "median": 3.2072,
+          "min": 2.3847,
+          "max": 3.523,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 2.3989,
+          "std": 0.6327,
+          "median": 2.3388,
+          "min": 1.1491,
+          "max": 3.8657,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9209,
+          "std": 0.066,
+          "median": 0.9346,
+          "min": 0.5605,
+          "max": 0.9984,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 17.4405,
+          "std": 2.5074,
+          "median": 17.8641,
+          "min": 9.6763,
+          "max": 23.5719,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.3153,
+          "std": 0.2416,
+          "median": 3.3587,
+          "min": 2.1435,
+          "max": 3.7376,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0363,
+          "std": 0.1264,
+          "median": 4.0618,
+          "min": 3.2716,
+          "max": 4.2479,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.0515,
+          "std": 0.2533,
+          "median": 3.0964,
+          "min": 1.9938,
+          "max": 3.5283,
+          "failed": 0
+        }
+      }
+    },
+    "l1_only": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 2.8062,
+          "std": 0.6424,
+          "median": 2.9017,
+          "min": 1.1635,
+          "max": 4.2196,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9457,
+          "std": 0.0523,
+          "median": 0.963,
+          "min": 0.6388,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.8113,
+          "std": 3.3954,
+          "median": 18.866,
+          "min": 6.6593,
+          "max": 29.0039,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.4437,
+          "std": 0.184,
+          "median": 3.488,
+          "min": 2.4789,
+          "max": 3.7765,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9881,
+          "std": 0.1582,
+          "median": 4.018,
+          "min": 2.6955,
+          "max": 4.2265,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1403,
+          "std": 0.2153,
+          "median": 3.1794,
+          "min": 2.166,
+          "max": 3.5436,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 2.9272,
+          "std": 0.6032,
+          "median": 3.0508,
+          "min": 1.3761,
+          "max": 4.2196,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9504,
+          "std": 0.0494,
+          "median": 0.9665,
+          "min": 0.6692,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 19.6706,
+          "std": 3.6993,
+          "median": 20.0782,
+          "min": 6.6593,
+          "max": 29.0039,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.4952,
+          "std": 0.1425,
+          "median": 3.5279,
+          "min": 2.8414,
+          "max": 3.7765,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0014,
+          "std": 0.1495,
+          "median": 4.0279,
+          "min": 2.6955,
+          "max": 4.2154,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.195,
+          "std": 0.1769,
+          "median": 3.2208,
+          "min": 2.5649,
+          "max": 3.5238,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 2.6959,
+          "std": 0.6578,
+          "median": 2.7318,
+          "min": 1.1635,
+          "max": 4.0555,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9414,
+          "std": 0.0545,
+          "median": 0.9578,
+          "min": 0.6388,
+          "max": 0.9994,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.0277,
+          "std": 2.881,
+          "median": 18.2638,
+          "min": 9.7696,
+          "max": 24.679,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.3967,
+          "std": 0.2041,
+          "median": 3.4383,
+          "min": 2.4789,
+          "max": 3.7629,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9759,
+          "std": 0.1649,
+          "median": 4.0103,
+          "min": 2.9004,
+          "max": 4.2265,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.0905,
+          "std": 0.2345,
+          "median": 3.1268,
+          "min": 2.166,
+          "max": 3.5436,
+          "failed": 0
+        }
+      }
+    },
+    "mrstft_only": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 2.9126,
+          "std": 0.6366,
+          "median": 3.0282,
+          "min": 1.1491,
+          "max": 4.1102,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9475,
+          "std": 0.0513,
+          "median": 0.9637,
+          "min": 0.6567,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 17.9821,
+          "std": 3.3285,
+          "median": 18.1052,
+          "min": 5.7663,
+          "max": 27.5125,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.5114,
+          "std": 0.1533,
+          "median": 3.5518,
+          "min": 2.7653,
+          "max": 3.7958,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9871,
+          "std": 0.1807,
+          "median": 4.0189,
+          "min": 2.5637,
+          "max": 4.2457,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1949,
+          "std": 0.1963,
+          "median": 3.2229,
+          "min": 2.3768,
+          "max": 3.5871,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 3.0348,
+          "std": 0.584,
+          "median": 3.1225,
+          "min": 1.4233,
+          "max": 4.1102,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9499,
+          "std": 0.0518,
+          "median": 0.9676,
+          "min": 0.6567,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.8395,
+          "std": 3.4976,
+          "median": 19.3272,
+          "min": 5.7663,
+          "max": 27.5125,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.5453,
+          "std": 0.119,
+          "median": 3.5703,
+          "min": 3.0625,
+          "max": 3.7728,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.999,
+          "std": 0.159,
+          "median": 4.0287,
+          "min": 2.6616,
+          "max": 4.2321,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.2346,
+          "std": 0.1647,
+          "median": 3.2644,
+          "min": 2.4986,
+          "max": 3.5871,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 2.8012,
+          "std": 0.6623,
+          "median": 2.874,
+          "min": 1.1491,
+          "max": 4.0578,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9453,
+          "std": 0.0509,
+          "median": 0.9613,
+          "min": 0.6902,
+          "max": 0.9993,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 17.2003,
+          "std": 2.961,
+          "median": 17.4074,
+          "min": 8.3872,
+          "max": 23.8592,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.4805,
+          "std": 0.1734,
+          "median": 3.5172,
+          "min": 2.7653,
+          "max": 3.7958,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9762,
+          "std": 0.1979,
+          "median": 4.0125,
+          "min": 2.5637,
+          "max": 4.2457,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1588,
+          "std": 0.2151,
+          "median": 3.1967,
+          "min": 2.3768,
+          "max": 3.571,
+          "failed": 0
+        }
+      }
+    },
+    "combined_control": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 2.8776,
+          "std": 0.6039,
+          "median": 2.9813,
+          "min": 1.1617,
+          "max": 4.0446,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9483,
+          "std": 0.0505,
+          "median": 0.965,
+          "min": 0.6759,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.6067,
+          "std": 3.3269,
+          "median": 18.7126,
+          "min": 5.6064,
+          "max": 27.6034,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.5048,
+          "std": 0.1557,
+          "median": 3.5425,
+          "min": 2.7924,
+          "max": 3.7863,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9928,
+          "std": 0.1825,
+          "median": 4.03,
+          "min": 2.4293,
+          "max": 4.2429,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1931,
+          "std": 0.1981,
+          "median": 3.2321,
+          "min": 2.4019,
+          "max": 3.5873,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 2.9909,
+          "std": 0.5597,
+          "median": 3.114,
+          "min": 1.3951,
+          "max": 4.0446,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9506,
+          "std": 0.0505,
+          "median": 0.9685,
+          "min": 0.6759,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 19.5009,
+          "std": 3.5683,
+          "median": 19.9123,
+          "min": 5.6064,
+          "max": 27.6034,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.543,
+          "std": 0.1164,
+          "median": 3.5644,
+          "min": 3.118,
+          "max": 3.7673,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0021,
+          "std": 0.1706,
+          "median": 4.038,
+          "min": 2.4293,
+          "max": 4.2316,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.2355,
+          "std": 0.1648,
+          "median": 3.2591,
+          "min": 2.4312,
+          "max": 3.5775,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 2.7743,
+          "std": 0.6246,
+          "median": 2.8512,
+          "min": 1.1617,
+          "max": 4.0259,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9462,
+          "std": 0.0505,
+          "median": 0.9634,
+          "min": 0.6849,
+          "max": 0.9992,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 17.7913,
+          "std": 2.8599,
+          "median": 18.0848,
+          "min": 9.0621,
+          "max": 24.0987,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.47,
+          "std": 0.1775,
+          "median": 3.5108,
+          "min": 2.7924,
+          "max": 3.7863,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9843,
+          "std": 0.1925,
+          "median": 4.022,
+          "min": 2.5086,
+          "max": 4.2429,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1544,
+          "std": 0.2173,
+          "median": 3.2047,
+          "min": 2.4019,
+          "max": 3.5873,
+          "failed": 0
+        }
+      }
+    },
+    "historical_ep14": {
+      "all_824": {
+        "n_utterances": 824,
+        "pesq_wb": {
+          "mean": 2.918,
+          "std": 0.6487,
+          "median": 3.0314,
+          "min": 1.1415,
+          "max": 4.1229,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.948,
+          "std": 0.0507,
+          "median": 0.9645,
+          "min": 0.6813,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 18.3581,
+          "std": 3.4079,
+          "median": 18.4782,
+          "min": 6.5867,
+          "max": 28.1167,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.5044,
+          "std": 0.1568,
+          "median": 3.5461,
+          "min": 2.6321,
+          "max": 3.7838,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.99,
+          "std": 0.1819,
+          "median": 4.0255,
+          "min": 2.4257,
+          "max": 4.2412,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.191,
+          "std": 0.1993,
+          "median": 3.2251,
+          "min": 2.321,
+          "max": 3.5902,
+          "failed": 0
+        }
+      },
+      "speaker_p232": {
+        "n_utterances": 393,
+        "pesq_wb": {
+          "mean": 3.0351,
+          "std": 0.5979,
+          "median": 3.1342,
+          "min": 1.3587,
+          "max": 4.1229,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9504,
+          "std": 0.0505,
+          "median": 0.9674,
+          "min": 0.6855,
+          "max": 0.9998,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 19.2271,
+          "std": 3.6367,
+          "median": 19.5697,
+          "min": 6.5867,
+          "max": 28.1167,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.5426,
+          "std": 0.1187,
+          "median": 3.5652,
+          "min": 3.0526,
+          "max": 3.7838,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 4.0042,
+          "std": 0.1627,
+          "median": 4.0362,
+          "min": 2.6043,
+          "max": 4.2412,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.2352,
+          "std": 0.1649,
+          "median": 3.2605,
+          "min": 2.4825,
+          "max": 3.5902,
+          "failed": 0
+        }
+      },
+      "speaker_p257": {
+        "n_utterances": 431,
+        "pesq_wb": {
+          "mean": 2.8112,
+          "std": 0.675,
+          "median": 2.9022,
+          "min": 1.1415,
+          "max": 4.0108,
+          "failed": 0
+        },
+        "stoi": {
+          "mean": 0.9457,
+          "std": 0.0509,
+          "median": 0.9618,
+          "min": 0.6813,
+          "max": 0.9993,
+          "failed": 0
+        },
+        "si_sdr_db": {
+          "mean": 17.5657,
+          "std": 2.9753,
+          "median": 17.905,
+          "min": 8.5214,
+          "max": 24.1275,
+          "failed": 0
+        },
+        "dnsmos_sig": {
+          "mean": 3.4696,
+          "std": 0.178,
+          "median": 3.5094,
+          "min": 2.6321,
+          "max": 3.7734,
+          "failed": 0
+        },
+        "dnsmos_bak": {
+          "mean": 3.9772,
+          "std": 0.197,
+          "median": 4.0088,
+          "min": 2.4257,
+          "max": 4.24,
+          "failed": 0
+        },
+        "dnsmos_ovrl": {
+          "mean": 3.1507,
+          "std": 0.2187,
+          "median": 3.1881,
+          "min": 2.321,
+          "max": 3.5828,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "paired_statistical_comparisons_all824": {
+    "l1_only_vs_combined_control": {
+      "pesq_wb": {
+        "mean_diff": -0.0714,
+        "median_diff": -0.0645,
+        "ci95": [
+          -0.0869,
+          -0.0557
+        ],
+        "win_rate_a_pct": 36.17,
+        "wilcoxon_p": 7.069357000369652e-20,
+        "wilcoxon_p_holm_all54": 1.6966456800887165e-18,
+        "wilcoxon_p_holm_primary18": 7.069357000369653e-19,
+        "rank_biserial_r": -0.367,
+        "cohens_dz": -0.3158
+      },
+      "stoi": {
+        "mean_diff": -0.0027,
+        "median_diff": -0.0007,
+        "ci95": [
+          -0.0035,
+          -0.0018
+        ],
+        "win_rate_a_pct": 39.81,
+        "wilcoxon_p": 1.3781243622888065e-12,
+        "wilcoxon_p_holm_all54": 3.031873597035374e-11,
+        "wilcoxon_p_holm_primary18": 1.1024994898310452e-11,
+        "rank_biserial_r": -0.2874,
+        "cohens_dz": -0.2129
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.2046,
+        "median_diff": 0.3514,
+        "ci95": [
+          0.1325,
+          0.2785
+        ],
+        "win_rate_a_pct": 67.23,
+        "wilcoxon_p": 8.802183541456123e-17,
+        "wilcoxon_p_holm_all54": 2.0245022145349086e-15,
+        "wilcoxon_p_holm_primary18": 7.921965187310511e-16,
+        "rank_biserial_r": 0.3346,
+        "cohens_dz": 0.1923
+      },
+      "dnsmos_sig": {
+        "mean_diff": -0.0611,
+        "median_diff": -0.0471,
+        "ci95": [
+          -0.0666,
+          -0.0559
+        ],
+        "win_rate_a_pct": 19.17,
+        "wilcoxon_p": 6.321040592902475e-87,
+        "wilcoxon_p_holm_all54": 2.844468266806114e-85,
+        "wilcoxon_p_holm_primary18": 1.011366494864396e-85,
+        "rank_biserial_r": -0.7947,
+        "cohens_dz": -0.7702
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0047,
+        "median_diff": -0.0086,
+        "ci95": [
+          -0.012,
+          0.0027
+        ],
+        "win_rate_a_pct": 44.05,
+        "wilcoxon_p": 0.004440399462268543,
+        "wilcoxon_p_holm_all54": 0.053284793547222514,
+        "wilcoxon_p_holm_primary18": 0.013321198386805629,
+        "rank_biserial_r": -0.1144,
+        "cohens_dz": -0.043
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": -0.0527,
+        "median_diff": -0.0456,
+        "ci95": [
+          -0.0589,
+          -0.0467
+        ],
+        "win_rate_a_pct": 25.61,
+        "wilcoxon_p": 1.936856515033669e-55,
+        "wilcoxon_p_holm_all54": 6.972683454121208e-54,
+        "wilcoxon_p_holm_primary18": 2.5179134695437697e-54,
+        "rank_biserial_r": -0.6307,
+        "cohens_dz": -0.5816
+      }
+    },
+    "mrstft_only_vs_combined_control": {
+      "pesq_wb": {
+        "mean_diff": 0.035,
+        "median_diff": 0.0381,
+        "ci95": [
+          0.0239,
+          0.0455
+        ],
+        "win_rate_a_pct": 68.93,
+        "wilcoxon_p": 1.0447883832537091e-34,
+        "wilcoxon_p_holm_all54": 2.8209286347850146e-33,
+        "wilcoxon_p_holm_primary18": 1.14926722157908e-33,
+        "rank_biserial_r": 0.4945,
+        "cohens_dz": 0.2232
+      },
+      "stoi": {
+        "mean_diff": -0.0008,
+        "median_diff": -0.0002,
+        "ci95": [
+          -0.0013,
+          -0.0004
+        ],
+        "win_rate_a_pct": 39.68,
+        "wilcoxon_p": 5.373998479724446e-05,
+        "wilcoxon_p_holm_all54": 0.0007523597871614224,
+        "wilcoxon_p_holm_primary18": 0.0002686999239862223,
+        "rank_biserial_r": -0.1656,
+        "cohens_dz": -0.1325
+      },
+      "si_sdr_db": {
+        "mean_diff": -0.6245,
+        "median_diff": -0.5286,
+        "ci95": [
+          -0.6629,
+          -0.5875
+        ],
+        "win_rate_a_pct": 6.31,
+        "wilcoxon_p": 7.263602721739152e-127,
+        "wilcoxon_p_holm_all54": 3.922345469739142e-125,
+        "wilcoxon_p_holm_primary18": 1.3074484899130473e-125,
+        "rank_biserial_r": -0.9635,
+        "cohens_dz": -1.1377
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.0066,
+        "median_diff": 0.0042,
+        "ci95": [
+          0.0041,
+          0.0092
+        ],
+        "win_rate_a_pct": 56.19,
+        "wilcoxon_p": 6.9284134391926676e-06,
+        "wilcoxon_p_holm_all54": 0.00010392620158789001,
+        "wilcoxon_p_holm_primary18": 4.157048063515601e-05,
+        "rank_biserial_r": 0.181,
+        "cohens_dz": 0.1767
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0057,
+        "median_diff": -0.0054,
+        "ci95": [
+          -0.0099,
+          -0.0018
+        ],
+        "win_rate_a_pct": 43.45,
+        "wilcoxon_p": 0.00021380055342152485,
+        "wilcoxon_p_holm_all54": 0.002779407194479823,
+        "wilcoxon_p_holm_primary18": 0.0008552022136860994,
+        "rank_biserial_r": -0.1489,
+        "cohens_dz": -0.0965
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.0019,
+        "median_diff": 0.0014,
+        "ci95": [
+          -0.0013,
+          0.0051
+        ],
+        "win_rate_a_pct": 51.94,
+        "wilcoxon_p": 0.33893224940864286,
+        "wilcoxon_p_holm_all54": 1.0,
+        "wilcoxon_p_holm_primary18": 0.33893224940864286,
+        "rank_biserial_r": 0.0385,
+        "cohens_dz": 0.04
+      }
+    },
+    "l1_only_vs_mrstft_only": {
+      "pesq_wb": {
+        "mean_diff": -0.1064,
+        "median_diff": -0.1049,
+        "ci95": [
+          -0.1241,
+          -0.0889
+        ],
+        "win_rate_a_pct": 29.37,
+        "wilcoxon_p": 5.2022325648053004e-39,
+        "wilcoxon_p_holm_all54": 1.56066976944159e-37,
+        "wilcoxon_p_holm_primary18": 6.24267907776636e-38,
+        "rank_biserial_r": -0.5254,
+        "cohens_dz": -0.4142
+      },
+      "stoi": {
+        "mean_diff": -0.0018,
+        "median_diff": -0.0003,
+        "ci95": [
+          -0.0027,
+          -0.0009
+        ],
+        "win_rate_a_pct": 43.08,
+        "wilcoxon_p": 1.7701095216636932e-07,
+        "wilcoxon_p_holm_all54": 3.0091861868282784e-06,
+        "wilcoxon_p_holm_primary18": 1.2390766651645854e-06,
+        "rank_biserial_r": -0.2126,
+        "cohens_dz": -0.1353
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.8291,
+        "median_diff": 0.8605,
+        "ci95": [
+          0.752,
+          0.907
+        ],
+        "win_rate_a_pct": 83.98,
+        "wilcoxon_p": 4.280352673989711e-83,
+        "wilcoxon_p_holm_all54": 1.883355176555473e-81,
+        "wilcoxon_p_holm_primary18": 6.420529010984567e-82,
+        "rank_biserial_r": 0.7766,
+        "cohens_dz": 0.7296
+      },
+      "dnsmos_sig": {
+        "mean_diff": -0.0678,
+        "median_diff": -0.0479,
+        "ci95": [
+          -0.0736,
+          -0.062
+        ],
+        "win_rate_a_pct": 16.26,
+        "wilcoxon_p": 1.151937107752553e-94,
+        "wilcoxon_p_holm_all54": 5.529298117212255e-93,
+        "wilcoxon_p_holm_primary18": 1.9582930831793403e-93,
+        "rank_biserial_r": -0.8301,
+        "cohens_dz": -0.7904
+      },
+      "dnsmos_bak": {
+        "mean_diff": 0.001,
+        "median_diff": -0.006,
+        "ci95": [
+          -0.0063,
+          0.0085
+        ],
+        "win_rate_a_pct": 46.24,
+        "wilcoxon_p": 0.16827968610954436,
+        "wilcoxon_p_holm_all54": 0.8413984305477218,
+        "wilcoxon_p_holm_primary18": 0.3365593722190887,
+        "rank_biserial_r": -0.0554,
+        "cohens_dz": 0.0094
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": -0.0546,
+        "median_diff": -0.0453,
+        "ci95": [
+          -0.061,
+          -0.0482
+        ],
+        "win_rate_a_pct": 25.24,
+        "wilcoxon_p": 1.6050468115623263e-56,
+        "wilcoxon_p_holm_all54": 6.259682565093073e-55,
+        "wilcoxon_p_holm_primary18": 2.247065536187257e-55,
+        "rank_biserial_r": -0.6371,
+        "cohens_dz": -0.5828
+      }
+    },
+    "l1_only_vs_historical_ep14": {
+      "pesq_wb": {
+        "mean_diff": -0.1118,
+        "median_diff": -0.1114,
+        "ci95": [
+          -0.1289,
+          -0.0949
+        ],
+        "win_rate_a_pct": 28.76,
+        "wilcoxon_p": 4.3806696041597744e-45,
+        "wilcoxon_p_holm_all54": 1.35800757728953e-43,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.5666,
+        "cohens_dz": -0.4523
+      },
+      "stoi": {
+        "mean_diff": -0.0023,
+        "median_diff": -0.0006,
+        "ci95": [
+          -0.0031,
+          -0.0014
+        ],
+        "win_rate_a_pct": 40.17,
+        "wilcoxon_p": 1.4487540833456238e-10,
+        "wilcoxon_p_holm_all54": 3.04238357502581e-09,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.2613,
+        "cohens_dz": -0.1804
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.4532,
+        "median_diff": 0.4906,
+        "ci95": [
+          0.3847,
+          0.5226
+        ],
+        "win_rate_a_pct": 75.49,
+        "wilcoxon_p": 2.198411394611624e-49,
+        "wilcoxon_p_holm_all54": 7.25475760221836e-48,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.5944,
+        "cohens_dz": 0.4522
+      },
+      "dnsmos_sig": {
+        "mean_diff": -0.0607,
+        "median_diff": -0.0453,
+        "ci95": [
+          -0.0661,
+          -0.0555
+        ],
+        "win_rate_a_pct": 18.2,
+        "wilcoxon_p": 5.235178415339962e-87,
+        "wilcoxon_p_holm_all54": 2.4081820710563823e-85,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.7951,
+        "cohens_dz": -0.7608
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0019,
+        "median_diff": -0.0071,
+        "ci95": [
+          -0.0089,
+          0.0054
+        ],
+        "win_rate_a_pct": 45.87,
+        "wilcoxon_p": 0.020105547494669248,
+        "wilcoxon_p_holm_all54": 0.16718504694192476,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.0935,
+        "cohens_dz": -0.0186
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": -0.0507,
+        "median_diff": -0.0423,
+        "ci95": [
+          -0.0567,
+          -0.0448
+        ],
+        "win_rate_a_pct": 26.82,
+        "wilcoxon_p": 5.407562048005285e-54,
+        "wilcoxon_p_holm_all54": 1.8926467168018498e-52,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.6225,
+        "cohens_dz": -0.5751
+      }
+    },
+    "mrstft_only_vs_historical_ep14": {
+      "pesq_wb": {
+        "mean_diff": -0.0053,
+        "median_diff": -0.004,
+        "ci95": [
+          -0.0142,
+          0.0032
+        ],
+        "win_rate_a_pct": 46.36,
+        "wilcoxon_p": 0.03231735105383357,
+        "wilcoxon_p_holm_all54": 0.226221457376835,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.0861,
+        "cohens_dz": -0.042
+      },
+      "stoi": {
+        "mean_diff": -0.0005,
+        "median_diff": -0.0001,
+        "ci95": [
+          -0.0008,
+          -0.0001
+        ],
+        "win_rate_a_pct": 42.84,
+        "wilcoxon_p": 0.10802494983469164,
+        "wilcoxon_p_holm_all54": 0.6481496990081499,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.0668,
+        "cohens_dz": -0.0952
+      },
+      "si_sdr_db": {
+        "mean_diff": -0.3759,
+        "median_diff": -0.3757,
+        "ci95": [
+          -0.4055,
+          -0.3491
+        ],
+        "win_rate_a_pct": 9.71,
+        "wilcoxon_p": 4.971278741976748e-109,
+        "wilcoxon_p_holm_all54": 2.5353521584081415e-107,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.8926,
+        "cohens_dz": -0.9023
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.007,
+        "median_diff": 0.0053,
+        "ci95": [
+          0.0048,
+          0.0092
+        ],
+        "win_rate_a_pct": 57.52,
+        "wilcoxon_p": 2.7362847232463765e-09,
+        "wilcoxon_p_holm_all54": 5.198940974168115e-08,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.2391,
+        "cohens_dz": 0.2138
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.003,
+        "median_diff": -0.0024,
+        "ci95": [
+          -0.0061,
+          0.0002
+        ],
+        "win_rate_a_pct": 46.6,
+        "wilcoxon_p": 0.01857611632688053,
+        "wilcoxon_p_holm_all54": 0.16718504694192476,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.0947,
+        "cohens_dz": -0.0642
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.0039,
+        "median_diff": 0.0019,
+        "ci95": [
+          0.0011,
+          0.0067
+        ],
+        "win_rate_a_pct": 51.94,
+        "wilcoxon_p": 0.013649902026066757,
+        "wilcoxon_p_holm_all54": 0.13649902026066757,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.0993,
+        "cohens_dz": 0.0962
+      }
+    },
+    "combined_control_vs_historical_ep14": {
+      "pesq_wb": {
+        "mean_diff": -0.0404,
+        "median_diff": -0.0443,
+        "ci95": [
+          -0.0516,
+          -0.0286
+        ],
+        "win_rate_a_pct": 31.67,
+        "wilcoxon_p": 3.662561054863057e-36,
+        "wilcoxon_p_holm_all54": 1.025517095361656e-34,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.5049,
+        "cohens_dz": -0.2393
+      },
+      "stoi": {
+        "mean_diff": 0.0004,
+        "median_diff": 0.0001,
+        "ci95": [
+          -0.0001,
+          0.0008
+        ],
+        "win_rate_a_pct": 54.0,
+        "wilcoxon_p": 0.005551877052260493,
+        "wilcoxon_p_holm_all54": 0.061070647574865425,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.1142,
+        "cohens_dz": 0.0594
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.2486,
+        "median_diff": 0.1502,
+        "ci95": [
+          0.2134,
+          0.2843
+        ],
+        "win_rate_a_pct": 72.09,
+        "wilcoxon_p": 1.4361967476120044e-49,
+        "wilcoxon_p_holm_all54": 4.883068941880815e-48,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.5952,
+        "cohens_dz": 0.4907
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.0004,
+        "median_diff": -0.0003,
+        "ci95": [
+          -0.0023,
+          0.003
+        ],
+        "win_rate_a_pct": 49.15,
+        "wilcoxon_p": 0.8575218786802461,
+        "wilcoxon_p_holm_all54": 1.0,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.0072,
+        "cohens_dz": 0.0106
+      },
+      "dnsmos_bak": {
+        "mean_diff": 0.0027,
+        "median_diff": 0.0009,
+        "ci95": [
+          -0.0011,
+          0.0067
+        ],
+        "win_rate_a_pct": 51.58,
+        "wilcoxon_p": 0.2612782857516518,
+        "wilcoxon_p_holm_all54": 1.0,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.0452,
+        "cohens_dz": 0.047
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.002,
+        "median_diff": 0.0,
+        "ci95": [
+          -0.0012,
+          0.0054
+        ],
+        "win_rate_a_pct": 50.0,
+        "wilcoxon_p": 0.44604055076733307,
+        "wilcoxon_p_holm_all54": 1.0,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.0307,
+        "cohens_dz": 0.0426
+      }
+    },
+    "l1_only_vs_dns48_zeroshot": {
+      "pesq_wb": {
+        "mean_diff": 0.2859,
+        "median_diff": 0.2861,
+        "ci95": [
+          0.2635,
+          0.3079
+        ],
+        "win_rate_a_pct": 86.77,
+        "wilcoxon_p": 1.9621179978674937e-94,
+        "wilcoxon_p_holm_all54": 9.22195458997722e-93,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.8291,
+        "cohens_dz": 0.8803
+      },
+      "stoi": {
+        "mean_diff": 0.0157,
+        "median_diff": 0.0064,
+        "ci95": [
+          0.014,
+          0.0174
+        ],
+        "win_rate_a_pct": 79.61,
+        "wilcoxon_p": 1.6367548254013787e-74,
+        "wilcoxon_p_holm_all54": 6.710694784145653e-73,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.7366,
+        "cohens_dz": 0.6057
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.5646,
+        "median_diff": 0.6816,
+        "ci95": [
+          0.4087,
+          0.718
+        ],
+        "win_rate_a_pct": 71.24,
+        "wilcoxon_p": 1.0435830199571069e-23,
+        "wilcoxon_p_holm_all54": 2.608957549892767e-22,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.4036,
+        "cohens_dz": 0.2513
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.0719,
+        "median_diff": 0.0589,
+        "ci95": [
+          0.0643,
+          0.0795
+        ],
+        "win_rate_a_pct": 77.43,
+        "wilcoxon_p": 2.922232697347541e-67,
+        "wilcoxon_p_holm_all54": 1.1688930789390166e-65,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.6968,
+        "cohens_dz": 0.6393
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0673,
+        "median_diff": -0.0478,
+        "ci95": [
+          -0.077,
+          -0.0576
+        ],
+        "win_rate_a_pct": 28.28,
+        "wilcoxon_p": 1.0532457759086959e-45,
+        "wilcoxon_p_holm_all54": 3.370386482907827e-44,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.5706,
+        "cohens_dz": -0.4759
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.0264,
+        "median_diff": 0.0244,
+        "ci95": [
+          0.0177,
+          0.0354
+        ],
+        "win_rate_a_pct": 59.59,
+        "wilcoxon_p": 2.0972982084734175e-08,
+        "wilcoxon_p_holm_all54": 3.7751367752521516e-07,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.2253,
+        "cohens_dz": 0.2032
+      }
+    },
+    "mrstft_only_vs_dns48_zeroshot": {
+      "pesq_wb": {
+        "mean_diff": 0.3923,
+        "median_diff": 0.3878,
+        "ci95": [
+          0.3677,
+          0.4167
+        ],
+        "win_rate_a_pct": 91.02,
+        "wilcoxon_p": 3.4184584378806244e-107,
+        "wilcoxon_p_holm_all54": 1.7092292189403121e-105,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.8849,
+        "cohens_dz": 1.0945
+      },
+      "stoi": {
+        "mean_diff": 0.0175,
+        "median_diff": 0.0077,
+        "ci95": [
+          0.0157,
+          0.0193
+        ],
+        "win_rate_a_pct": 79.98,
+        "wilcoxon_p": 6.51040889545608e-78,
+        "wilcoxon_p_holm_all54": 2.7343717360915537e-76,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.7542,
+        "cohens_dz": 0.6221
+      },
+      "si_sdr_db": {
+        "mean_diff": -0.2645,
+        "median_diff": -0.2425,
+        "ci95": [
+          -0.4135,
+          -0.115
+        ],
+        "win_rate_a_pct": 40.29,
+        "wilcoxon_p": 5.291706524836266e-07,
+        "wilcoxon_p_holm_all54": 8.466730439738025e-06,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.2017,
+        "cohens_dz": -0.1212
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.1396,
+        "median_diff": 0.1129,
+        "ci95": [
+          0.1309,
+          0.1486
+        ],
+        "win_rate_a_pct": 93.69,
+        "wilcoxon_p": 1.0993369582586833e-125,
+        "wilcoxon_p_holm_all54": 5.8264858787710215e-124,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.959,
+        "cohens_dz": 1.0325
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0683,
+        "median_diff": -0.0447,
+        "ci95": [
+          -0.08,
+          -0.0572
+        ],
+        "win_rate_a_pct": 29.85,
+        "wilcoxon_p": 4.600378151512071e-37,
+        "wilcoxon_p_holm_all54": 1.3341096639385006e-35,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.5115,
+        "cohens_dz": -0.4055
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.081,
+        "median_diff": 0.0711,
+        "ci95": [
+          0.0713,
+          0.0907
+        ],
+        "win_rate_a_pct": 74.39,
+        "wilcoxon_p": 2.6002418258912866e-56,
+        "wilcoxon_p_holm_all54": 9.620894755797761e-55,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.6358,
+        "cohens_dz": 0.5597
+      }
+    },
+    "combined_control_vs_dns48_zeroshot": {
+      "pesq_wb": {
+        "mean_diff": 0.3573,
+        "median_diff": 0.3441,
+        "ci95": [
+          0.3337,
+          0.3807
+        ],
+        "win_rate_a_pct": 89.08,
+        "wilcoxon_p": 2.318609357312758e-106,
+        "wilcoxon_p_holm_all54": 1.1361185850832515e-104,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.8809,
+        "cohens_dz": 1.0432
+      },
+      "stoi": {
+        "mean_diff": 0.0183,
+        "median_diff": 0.0085,
+        "ci95": [
+          0.0165,
+          0.0202
+        ],
+        "win_rate_a_pct": 81.8,
+        "wilcoxon_p": 3.0609201528497505e-82,
+        "wilcoxon_p_holm_all54": 1.3161956657253926e-80,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.7758,
+        "cohens_dz": 0.6495
+      },
+      "si_sdr_db": {
+        "mean_diff": 0.36,
+        "median_diff": 0.2468,
+        "ci95": [
+          0.2204,
+          0.5013
+        ],
+        "win_rate_a_pct": 59.59,
+        "wilcoxon_p": 2.503352587483088e-09,
+        "wilcoxon_p_holm_all54": 5.0067051749661766e-08,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.2397,
+        "cohens_dz": 0.1755
+      },
+      "dnsmos_sig": {
+        "mean_diff": 0.133,
+        "median_diff": 0.1079,
+        "ci95": [
+          0.1244,
+          0.1418
+        ],
+        "win_rate_a_pct": 92.11,
+        "wilcoxon_p": 1.1446179388537658e-123,
+        "wilcoxon_p_holm_all54": 5.952013282039583e-122,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.9511,
+        "cohens_dz": 1.0228
+      },
+      "dnsmos_bak": {
+        "mean_diff": -0.0626,
+        "median_diff": -0.0452,
+        "ci95": [
+          -0.0741,
+          -0.0514
+        ],
+        "win_rate_a_pct": 30.34,
+        "wilcoxon_p": 2.452265243676046e-34,
+        "wilcoxon_p_holm_all54": 6.37588963355772e-33,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": -0.4914,
+        "cohens_dz": -0.3718
+      },
+      "dnsmos_ovrl": {
+        "mean_diff": 0.0792,
+        "median_diff": 0.0676,
+        "ci95": [
+          0.0698,
+          0.0886
+        ],
+        "win_rate_a_pct": 74.88,
+        "wilcoxon_p": 2.41673261262855e-56,
+        "wilcoxon_p_holm_all54": 9.18358392798849e-55,
+        "wilcoxon_p_holm_primary18": null,
+        "rank_biserial_r": 0.636,
+        "cohens_dz": 0.5586
+      }
+    }
+  },
+  "error_regime_counts": {
+    "L1_improves_MRSTFT_degrades_on_SISDR_vs_ZS": 270,
+    "L1_improves_MRSTFT_degrades_on_PESQ_vs_ZS": 33,
+    "MRSTFT_improves_L1_degrades_on_PESQ_vs_ZS": 69,
+    "MRSTFT_improves_L1_degrades_on_STOI_vs_ZS": 62,
+    "Combined_beats_both_on_PESQ_and_STOI": 79,
+    "Combined_beats_both_on_all3_PESQ_STOI_SISDR": 21,
+    "Both_beat_Combined_on_PESQ": 226,
+    "Both_beat_Combined_on_PESQ_and_STOI": 48,
+    "Both_beat_Combined_on_all3_PESQ_STOI_SISDR": 2
+  },
+  "scope_note": "All 824 test utterances originate from two fixed speakers (p232: n=393, p257: n=431). Statistical significance applies to paired utterance differences within these two speakers and does not establish speaker-independent population generalization."
+}

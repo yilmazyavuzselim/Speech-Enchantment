@@ -1,0 +1,37 @@
+{
+  "noisy": {
+    "checkpoint_path": null,
+    "sha256": null,
+    "selected_epoch": null
+  },
+  "dns48_zeroshot": {
+    "checkpoint_path": "C:\\Users\\yilma\\.cache\\torch\\hub\\checkpoints\\dns48-11decc9d8e3f0998.th",
+    "size_bytes": 75478395,
+    "sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+    "selected_epoch": 0
+  },
+  "l1_only": {
+    "checkpoint_path": "C:\\Projects\\Speech-Enhancement\\checkpoints\\phase7\\l1_only\\best_val_pesq.th",
+    "size_bytes": 226479333,
+    "sha256": "bc66fb215476fced72613a571433b406a9b3d9bd8e47906edaa2ebc48f69d5f7",
+    "selected_epoch": 14
+  },
+  "mrstft_only": {
+    "checkpoint_path": "C:\\Projects\\Speech-Enhancement\\checkpoints\\phase7\\mrstft_only\\best_val_pesq.th",
+    "size_bytes": 226479333,
+    "sha256": "a17e1f7b14258f3a578c096713da5064c71d6c32f8c7df3a2a75fc316ad641a2",
+    "selected_epoch": 14
+  },
+  "combined_control": {
+    "checkpoint_path": "C:\\Projects\\Speech-Enhancement\\checkpoints\\phase7\\combined_control\\best_val_pesq.th",
+    "size_bytes": 226477541,
+    "sha256": "fe4140ee63fafe52d63d3aceb091b6577e463413d48fa1ad8f1d29abb8de92fe",
+    "selected_epoch": 9
+  },
+  "historical_ep14": {
+    "checkpoint_path": "C:\\Users\\yilma\\.gemini\\antigravity\\brain\\cb67b06c-f254-49a6-8af5-b686177c1a06\\scratch\\phase6b_cache\\best_val_pesq.th",
+    "size_bytes": 226478148,
+    "sha256": "69398c24a8ec6941c82a9dd5fe1e92b97d0e4f1bf5ac090147d4642e9603977e",
+    "selected_epoch": 14
+  }
+}

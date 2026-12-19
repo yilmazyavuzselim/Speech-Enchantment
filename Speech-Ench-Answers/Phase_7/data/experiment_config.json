@@ -1,0 +1,238 @@
+{
+  "phase": "Phase 7 - Controlled Loss Function Ablation Study",
+  "project_root": "C:\\Projects\\Speech-Enhancement",
+  "repository": "yilmazyavuzselim/Speech-Enchantment",
+  "branch": "main",
+  "pretrained_initialization": {
+    "name": "facebookresearch/denoiser dns48",
+    "path": "C:\\Users\\yilma\\.cache\\torch\\hub\\checkpoints\\dns48-11decc9d8e3f0998.th",
+    "size_bytes": 75478395,
+    "sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6"
+  },
+  "historical_reference": {
+    "name": "Phase 3B Epoch 14 Combined Fine-Tuned (Colab NVIDIA L4)",
+    "path": "C:\\Users\\yilma\\.gemini\\antigravity\\brain\\cb67b06c-f254-49a6-8af5-b686177c1a06\\scratch\\phase6b_cache\\best_val_pesq.th",
+    "size_bytes": 226478148,
+    "sha256": "69398c24a8ec6941c82a9dd5fe1e92b97d0e4f1bf5ac090147d4642e9603977e"
+  },
+  "shared_hyperparameters": {
+    "seed": 42,
+    "deterministic_cudnn": true,
+    "epochs": 15,
+    "batch_size": 16,
+    "batches_per_epoch": 767,
+    "optimizer": "Adam",
+    "lr": 5e-05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0.0,
+    "lr_scheduler": null,
+    "grad_clip_max_norm": 5.0,
+    "sample_rate": 16000,
+    "segment_seconds": 4.0,
+    "stride_seconds": 2.0,
+    "pad": true,
+    "mrstft_fft_sizes": [
+      1024,
+      2048,
+      512
+    ],
+    "mrstft_hop_sizes": [
+      120,
+      240,
+      50
+    ],
+    "mrstft_win_lengths": [
+      600,
+      1200,
+      240
+    ],
+    "checkpoint_selection_criterion": "highest_validation_wideband_pesq (best_val_pesq.th)"
+  },
+  "dataset_splits": {
+    "dataset": "Edinburgh VoiceBank-DEMAND (16 kHz resampled)",
+    "train_utterances": 10802,
+    "train_speakers": 26,
+    "train_windowed_chunks": 12272,
+    "val_utterances": 770,
+    "val_speakers": [
+      "p226",
+      "p287"
+    ],
+    "test_utterances": 824,
+    "test_speakers": [
+      "p232",
+      "p257"
+    ],
+    "speaker_overlap": 0
+  },
+  "arms": {
+    "l1_only": {
+      "arm": "l1_only",
+      "display_name": "Experiment A - L1 Only",
+      "loss_formula": "L_total = L1",
+      "l1_weight": 1.0,
+      "stft_sc_factor": 0.0,
+      "stft_mag_factor": 0.0,
+      "fft_sizes": [
+        1024,
+        2048,
+        512
+      ],
+      "hop_sizes": [
+        120,
+        240,
+        50
+      ],
+      "win_lengths": [
+        600,
+        1200,
+        240
+      ],
+      "pretrained_checkpoint_path": "C:\\Users\\yilma\\.cache\\torch\\hub\\checkpoints\\dns48-11decc9d8e3f0998.th",
+      "pretrained_checkpoint_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "deterministic_cudnn": true,
+      "epochs": 15,
+      "batch_size": 16,
+      "batches_per_epoch": 767,
+      "optimizer": "Adam",
+      "lr": 5e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.0,
+      "lr_scheduler": null,
+      "grad_clip_max_norm": 5.0,
+      "sample_rate": 16000,
+      "segment_seconds": 4.0,
+      "stride_seconds": 2.0,
+      "pad": true,
+      "train_utterances": 10802,
+      "train_chunks": 12272,
+      "val_utterances": 770,
+      "val_speakers": [
+        "p226",
+        "p287"
+      ],
+      "num_workers": 2,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "platform": "Windows-10-10.0.26300-SP0"
+    },
+    "mrstft_only": {
+      "arm": "mrstft_only",
+      "display_name": "Experiment B - MR-STFT Only",
+      "loss_formula": "L_total = 0.1 * L_sc + 0.1 * L_mag",
+      "l1_weight": 0.0,
+      "stft_sc_factor": 0.1,
+      "stft_mag_factor": 0.1,
+      "fft_sizes": [
+        1024,
+        2048,
+        512
+      ],
+      "hop_sizes": [
+        120,
+        240,
+        50
+      ],
+      "win_lengths": [
+        600,
+        1200,
+        240
+      ],
+      "pretrained_checkpoint_path": "C:\\Users\\yilma\\.cache\\torch\\hub\\checkpoints\\dns48-11decc9d8e3f0998.th",
+      "pretrained_checkpoint_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "deterministic_cudnn": true,
+      "epochs": 15,
+      "batch_size": 16,
+      "batches_per_epoch": 767,
+      "optimizer": "Adam",
+      "lr": 5e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.0,
+      "lr_scheduler": null,
+      "grad_clip_max_norm": 5.0,
+      "sample_rate": 16000,
+      "segment_seconds": 4.0,
+      "stride_seconds": 2.0,
+      "pad": true,
+      "train_utterances": 10802,
+      "train_chunks": 12272,
+      "val_utterances": 770,
+      "val_speakers": [
+        "p226",
+        "p287"
+      ],
+      "num_workers": 2,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "platform": "Windows-10-10.0.26300-SP0"
+    },
+    "combined_control": {
+      "arm": "combined_control",
+      "display_name": "Experiment C - Combined Control",
+      "loss_formula": "L_total = L1 + 0.1 * L_sc + 0.1 * L_mag",
+      "l1_weight": 1.0,
+      "stft_sc_factor": 0.1,
+      "stft_mag_factor": 0.1,
+      "fft_sizes": [
+        1024,
+        2048,
+        512
+      ],
+      "hop_sizes": [
+        120,
+        240,
+        50
+      ],
+      "win_lengths": [
+        600,
+        1200,
+        240
+      ],
+      "pretrained_checkpoint_path": "C:\\Users\\yilma\\.cache\\torch\\hub\\checkpoints\\dns48-11decc9d8e3f0998.th",
+      "pretrained_checkpoint_sha256": "11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6",
+      "seed": 42,
+      "deterministic_cudnn": true,
+      "epochs": 15,
+      "batch_size": 16,
+      "batches_per_epoch": 767,
+      "optimizer": "Adam",
+      "lr": 5e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "weight_decay": 0.0,
+      "lr_scheduler": null,
+      "grad_clip_max_norm": 5.0,
+      "sample_rate": 16000,
+      "segment_seconds": 4.0,
+      "stride_seconds": 2.0,
+      "pad": true,
+      "train_utterances": 10802,
+      "train_chunks": 12272,
+      "val_utterances": 770,
+      "val_speakers": [
+        "p226",
+        "p287"
+      ],
+      "num_workers": 2,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "platform": "Windows-10-10.0.26300-SP0"
+    }
+  }
+}

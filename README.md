@@ -378,3 +378,19 @@ Run the pre-evaluation preflight check first, then evaluate the selected validat
 python scripts/07_evaluate_and_report.py --preflight-only
 python scripts/07_evaluate_and_report.py
 ```
+
+---
+
+## Phase 7 — Controlled Loss Function Ablation Study
+
+A strictly controlled three-arm ablation study ([Speech-Ench-Answers/Phase_7/README.md](Speech-Ench-Answers/Phase_7/README.md), [Phase_7_Final_Report.md](Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md)) isolated the individual contributions of time-domain $L_1$ loss and Multi-Resolution STFT (MR-STFT) loss on the locked 824-utterance VoiceBank-DEMAND test set (two fixed speakers `p232` and `p257`, unbiased sample SD `ddof=1`). All three arms initialized from the exact same official pretrained Demucs `dns48` checkpoint (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998...`) under identical hyperparameters (`seed=42`, `lr=5e-5`, `batch_size=16`, `epochs=15`, `15/15` identical batch-ordering hashes):
+
+| Condition | Val Ep | PESQ (WB) | STOI | SI-SDR (dB) | DNSMOS OVRL |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| DNS48 Zero-Shot | 0 | `2.5203 ± 0.6261` | `0.9300 ± 0.0639` | `18.2466 ± 2.9808` | `3.1139` |
+| **Exp A: L1 Only** ($L_1$) | 14 | `2.8062 ± 0.6424` | `0.9457 ± 0.0523` | **`18.8113 ± 3.3954`** | `3.1403` |
+| **Exp B: MR-STFT Only** ($0.1 \times \text{MR-STFT}$) | 14 | **`2.9126 ± 0.6366`** | `0.9475 ± 0.0513` | `17.9821 ± 3.3285` | **`3.1949`** |
+| **Exp C: Combined Control** ($L_1 + 0.1 \times \text{MR-STFT}$) | 9 | `2.8776 ± 0.6039` | **`0.9483 ± 0.0505`** | `18.6067 ± 3.3269` | `3.1931` |
+| Historical Phase 3B (Colab L4, Combined) | 14 | `2.9180 ± 0.6487` | `0.9480 ± 0.0507` | `18.3581 ± 3.4079` | `3.1910` |
+
+Key findings: MR-STFT drives perceptual quality (PESQ, DNSMOS SIG/OVRL) but degrades SI-SDR below zero-shot (`-0.2645 dB`, $p_{\text{Holm}} = 8.47 \times 10^{-6}$) when used alone; time-domain $L_1$ anchors waveform fidelity (highest SI-SDR `18.8113 dB`); combining both restores `+0.6245 dB` SI-SDR over MR-STFT alone (`93.7%` utterance win rate, $p_{\text{Holm}} = 3.92 \times 10^{-125}$) alongside the highest STOI (`0.9483`). See the updated academic manuscript in [Speech-Ench-Answers/manuscript/](Speech-Ench-Answers/manuscript/) and local checkpoint hashes in [Speech-Ench-Answers/Phase_7/checkpoints_manifest.md](Speech-Ench-Answers/Phase_7/checkpoints_manifest.md).

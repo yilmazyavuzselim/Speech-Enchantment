@@ -1,0 +1,23 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "python_version": "3.11.18 (main, Dec  1 2026, 15:59:28) [MSC v.1944 64 bit (AMD64)]",
+  "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_vram_mb": 8187.5,
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cudnn": 90100,
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.17.1",
+    "librosa": "0.11.0",
+    "onnxruntime": "1.32.0",
+    "soundfile": "0.14.0",
+    "pesq": "0.0.4 (conda-forge cp311-win_amd64)",
+    "pystoi": "0.4.1",
+    "matplotlib": "3.11.2"
+  },
+  "sd_convention": "unbiased sample SD (ddof=1, N-1)"
+}
