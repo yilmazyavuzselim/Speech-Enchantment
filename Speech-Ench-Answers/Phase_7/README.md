@@ -31,10 +31,12 @@ This directory contains all reproducible scripts, structured experimental output
   - [`environment_info.json`](./data/environment_info.json) — Hardware, GPU, OS, Python, and library version metadata.
   - [`experiment_summary.json`](./data/experiment_summary.json) — Single-source-of-truth structured JSON summary.
   - [`evaluation_checkpoints_audit.json`](./data/evaluation_checkpoints_audit.json) — Exact checkpoints and SHA-256 hashes evaluated on the test set.
+  - [`dataloader_batch_order_manifest.json`](./data/dataloader_batch_order_manifest.json) — Complete per-epoch `767 × 15` (`184,080` chunk placements) DataLoader batch-ordering SHA-256 reconstruction manifest cross-checked against all 45 runtime batch-0 hashes.
 - **`scripts/`**
   - [`train_ablation.py`](./scripts/train_ablation.py) — Strictly controlled 3-arm ablation trainer (`seed = 42`, SHA-256 verified pretrained `dns48` init).
   - [`evaluate_ablation.py`](./scripts/evaluate_ablation.py) — Unified 824-utterance PESQ, STOI, SI-SDR, and DNSMOS P.835 evaluator.
   - [`analyze_and_plot_ablation.py`](./scripts/analyze_and_plot_ablation.py) — Paired statistics, error analysis, JSON builders, and figure generator.
+  - [`verify_batch_ordering.py`](./scripts/verify_batch_ordering.py) — Non-destructive full `767 × 15` DataLoader batch-order reconstruction and runtime batch-0 hash verifier.
 - **`figures/`**
   - [`fig1_training_curves.png`](./figures/fig1_training_curves.png)
   - [`fig2_ablation_metrics_comparison.png`](./figures/fig2_ablation_metrics_comparison.png)

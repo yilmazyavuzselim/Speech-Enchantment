@@ -383,7 +383,7 @@ python scripts/07_evaluate_and_report.py
 
 ## Phase 7 — Controlled Loss Function Ablation Study
 
-A strictly controlled three-arm ablation study ([Speech-Ench-Answers/Phase_7/README.md](Speech-Ench-Answers/Phase_7/README.md), [Phase_7_Final_Report.md](Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md)) isolated the individual contributions of time-domain $L_1$ loss and Multi-Resolution STFT (MR-STFT) loss on the locked 824-utterance VoiceBank-DEMAND test set (two fixed speakers `p232` and `p257`, unbiased sample SD `ddof=1`). All three arms initialized from the exact same official pretrained Demucs `dns48` checkpoint (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998...`) under identical hyperparameters (`seed=42`, `lr=5e-5`, `batch_size=16`, `epochs=15`, `15/15` identical batch-ordering hashes):
+A strictly controlled three-arm ablation study ([Speech-Ench-Answers/Phase_7/README.md](Speech-Ench-Answers/Phase_7/README.md), [Phase_7_Final_Report.md](Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md)) isolated the individual contributions of time-domain $L_1$ loss and Multi-Resolution STFT (MR-STFT) loss on the locked 824-utterance VoiceBank-DEMAND test set (two fixed speakers `p232` and `p257`, unbiased sample SD `ddof=1`). All three arms initialized from the exact same official pretrained Demucs `dns48` checkpoint (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998...`) under identical hyperparameters (`seed=42`, `lr=5e-5`, `batch_size=16`, `epochs=15`, `45/45` runtime-logged batch-0 hashes matching and full `767 × 15` ordering verified via deterministic `DataLoader` reconstruction):
 
 | Condition | Val Ep | PESQ (WB) | STOI | SI-SDR (dB) | DNSMOS OVRL |
 | :--- | :---: | :---: | :---: | :---: | :---: |

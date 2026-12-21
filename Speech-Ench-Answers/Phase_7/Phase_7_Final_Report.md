@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary
 
-To isolate the individual and combined contributions of the time-domain waveform $L_1$ loss and the Multi-Resolution STFT (MR-STFT) loss used during Phase 3B fine-tuning of causal Demucs `dns48`, we conducted a strictly controlled three-arm ablation study on the Edinburgh VoiceBank-DEMAND 16 kHz dataset. Every arm initialized from the **exact same official pretrained `dns48` checkpoint** (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6`), ran on the same local GPU (**NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB VRAM**, PyTorch `2.6.0+cu124`), used identical hyperparameters (`seed = 42`, Adam `lr = 5e-5`, `batch_size = 16`, `epochs = 15`, `grad_clip = 5.0`, constant LR, `15/15` verified identical per-epoch batch-ordering hashes), and applied the same validation-only checkpoint selection rule (`best_val_pesq.th` on the 770 held-out validation utterances from speakers `p226` and `p287`).
+To isolate the individual and combined contributions of the time-domain waveform $L_1$ loss and the Multi-Resolution STFT (MR-STFT) loss used during Phase 3B fine-tuning of causal Demucs `dns48`, we conducted a strictly controlled three-arm ablation study on the Edinburgh VoiceBank-DEMAND 16 kHz dataset. Every arm initialized from the **exact same official pretrained `dns48` checkpoint** (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998a64caed6b57b68a40cb200a627996a636625f20bdb91f1d6`), ran on the same local GPU (**NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB VRAM**, PyTorch `2.6.0+cu124`), used identical hyperparameters (`seed = 42`, Adam `lr = 5e-5`, `batch_size = 16`, `epochs = 15`, `grad_clip = 5.0`, constant LR, `15/15` runtime-logged batch-0 hashes verified plus full `767 × 15` batch ordering confirmed via deterministic `DataLoader` reconstruction in `data/dataloader_batch_order_manifest.json`), and applied the same validation-only checkpoint selection rule (`best_val_pesq.th` on the 770 held-out validation utterances from speakers `p226` and `p287`).
 
 On the locked 824-utterance official test set (two fixed speakers: `p232`, $n = 393$; `p257`, $n = 431$; zero failed evaluations across all `4,944` utterance-condition evaluations), the ablation establishes a clear, statistically significant **perceptual-quality vs. waveform-fidelity trade-off**:
 
@@ -31,9 +31,9 @@ On the locked 824-utterance official test set (two fixed speakers: `p232`, $n = 
 
 | Experimental Arm | Objective Function | Init SHA-256 (Prefix) | Batch Order Parity | Duration (min) | Peak GPU Alloc (MB) | Best Val PESQ (Epoch) | Best Val Loss (Epoch) |
 | :--- | :--- | :---: | :---: | ---: | ---: | :---: | :---: |
-| **Exp A: `l1_only`** | $L_{\text{total}} = L_1$ | `11decc9d8e3f0998` | `15/15` exact | `96.89` | `4,060.24` | `2.4227` (Ep 14) | `0.006768` (Ep 11) |
-| **Exp B: `mrstft_only`** | $L_{\text{total}} = 0.1 L_{\text{sc}} + 0.1 L_{\text{mag}}$ | `11decc9d8e3f0998` | `15/15` exact | `76.65` | `4,193.30` | `2.5741` (Ep 14) | `0.084838` (Ep 11) |
-| **Exp C: `combined_control`** | $L_{\text{total}} = L_1 + 0.1 L_{\text{sc}} + 0.1 L_{\text{mag}}$ | `11decc9d8e3f0998` | `15/15` exact | `75.06` | `4,193.30` | `2.5589` (Ep 9) | `0.091911` (Ep 9) |
+| **Exp A: `l1_only`** | $L_{\text{total}} = L_1$ | `11decc9d8e3f0998` | `15/15` Ep-0 + `767×15` recon. | `96.89` | `4,060.24` | `2.4227` (Ep 14) | `0.006768` (Ep 11) |
+| **Exp B: `mrstft_only`** | $L_{\text{total}} = 0.1 L_{\text{sc}} + 0.1 L_{\text{mag}}$ | `11decc9d8e3f0998` | `15/15` Ep-0 + `767×15` recon. | `76.65` | `4,193.30` | `2.5741` (Ep 14) | `0.084838` (Ep 11) |
+| **Exp C: `combined_control`** | $L_{\text{total}} = L_1 + 0.1 L_{\text{sc}} + 0.1 L_{\text{mag}}$ | `11decc9d8e3f0998` | `15/15` Ep-0 + `767×15` recon. | `75.06` | `4,193.30` | `2.5589` (Ep 9) | `0.091911` (Ep 9) |
 | **Historical Phase 3B** *(Colab L4)* | $L_{\text{total}} = L_1 + 0.1 L_{\text{sc}} + 0.1 L_{\text{mag}}$ | `11decc9d8e3f0998` | Colab L4 ref | `67.50` | `4,189.64` | `2.5691` (Ep 14) | `0.0919` (Ep 9) |
 
 *MR-STFT resolutions (identical across all arms): `fft_sizes = [1024, 2048, 512]`, `hop_sizes = [120, 240, 50]`, `win_lengths = [600, 1200, 240]`. Validation split: `770` full-length utterances (`p226`, `p287`). Zero train/val/test speaker overlap.*
