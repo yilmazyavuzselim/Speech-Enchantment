@@ -1,0 +1,92 @@
+{
+  "audit_purpose": "Verify all Phase 7 Seed 42 artifacts remain intact and unmodified prior to Seed 123 execution",
+  "verified_utc": "2026-12-21T13:04:32Z",
+  "all_seed42_artifacts_intact": true,
+  "verified_count": 14,
+  "artifacts": [
+    {
+      "path": "checkpoints/phase7/l1_only/best_val_pesq.th",
+      "exists": true,
+      "size_bytes": 226479333,
+      "sha256": "bc66fb215476fced72613a571433b406a9b3d9bd8e47906edaa2ebc48f69d5f7"
+    },
+    {
+      "path": "checkpoints/phase7/mrstft_only/best_val_pesq.th",
+      "exists": true,
+      "size_bytes": 226479333,
+      "sha256": "a17e1f7b14258f3a578c096713da5064c71d6c32f8c7df3a2a75fc316ad641a2"
+    },
+    {
+      "path": "checkpoints/phase7/combined_control/best_val_pesq.th",
+      "exists": true,
+      "size_bytes": 226477541,
+      "sha256": "fe4140ee63fafe52d63d3aceb091b6577e463413d48fa1ad8f1d29abb8de92fe"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md",
+      "exists": true,
+      "size_bytes": 24819,
+      "sha256": "668640d2420b03bd2a8adf50ab0a32c208236b9f745bce94d0a24c62dcc7e1e1"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/Phase_7_Final_Consistency_Audit.md",
+      "exists": true,
+      "size_bytes": 6469,
+      "sha256": "c2d7519bdd2d123e75d9a18d6e47d440995af57dfc9eb3d8470c265d6ea9ad84"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/checkpoints_manifest.md",
+      "exists": true,
+      "size_bytes": 4866,
+      "sha256": "474bd3135f444f52d5f445d5254c84b1dd698b84b4d45ac2b0c9ae1192644250"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/experiments/loss_comparison_summary.csv",
+      "exists": true,
+      "size_bytes": 5556,
+      "sha256": "3ecd0426ae2d95fc3516eb13c07f372d6994bd3b82c796a8779d33b6e9ebbec6"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/experiments/per_utterance_metrics.csv",
+      "exists": true,
+      "size_bytes": 440721,
+      "sha256": "d28cfb76c686e7a81367a68cd2dc2eac32c28d2c3637f3ced64f6af07fc845fe"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/experiments/training_history.csv",
+      "exists": true,
+      "size_bytes": 9750,
+      "sha256": "ba523c8c627473e818dbca80df4bcf734cadaa9f9aec9d7e8b25d54c12150252"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/experiments/statistical_comparison.csv",
+      "exists": true,
+      "size_bytes": 45365,
+      "sha256": "33d196ed0e51e4a93a93a05d6f4e1361acea031bdb53b80744b5783fc82660a0"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/experiments/error_analysis.csv",
+      "exists": true,
+      "size_bytes": 6717,
+      "sha256": "295ff17eb9f71e0bd5debd3fc16a4064cfe4b5c55119d9f239cc7bdbd62284e8"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/data/experiment_config.json",
+      "exists": true,
+      "size_bytes": 6521,
+      "sha256": "24bfea5dbb7c8a6d677899373f8c86188ce9841068ac1baaed8861832ebc7056"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/data/experiment_summary.json",
+      "exists": true,
+      "size_bytes": 48021,
+      "sha256": "0a4672748abd12f8ced5fae11c7869933424c9db6c6dd9bc14a0a24ff7e3baeb"
+    },
+    {
+      "path": "Speech-Ench-Answers/Phase_7/data/dataloader_batch_order_manifest.json",
+      "exists": true,
+      "size_bytes": 11804,
+      "sha256": "4eb856318d095f636382c7e2569e6c39fb612d3bc6eb18d6eeb4bdfad2ff660c"
+    }
+  ]
+}
