@@ -381,16 +381,24 @@ python scripts/07_evaluate_and_report.py
 
 ---
 
-## Phase 7 — Controlled Loss Function Ablation Study
+## Phase 7 — Controlled Two-Seed Loss Function Ablation Study (`Seed 42` & `Seed 123`)
 
-A strictly controlled three-arm ablation study ([Speech-Ench-Answers/Phase_7/README.md](Speech-Ench-Answers/Phase_7/README.md), [Phase_7_Final_Report.md](Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md)) isolated the individual contributions of time-domain $L_1$ loss and Multi-Resolution STFT (MR-STFT) loss on the locked 824-utterance VoiceBank-DEMAND test set (two fixed speakers `p232` and `p257`, unbiased sample SD `ddof=1`). All three arms initialized from the exact same official pretrained Demucs `dns48` checkpoint (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998...`) under identical hyperparameters (`seed=42`, `lr=5e-5`, `batch_size=16`, `epochs=15`, `45/45` runtime-logged batch-0 hashes matching and full `767 × 15` ordering verified via deterministic `DataLoader` reconstruction):
+A strictly controlled three-arm loss-function ablation study ([Speech-Ench-Answers/Phase_7/README.md](Speech-Ench-Answers/Phase_7/README.md), [Phase_7_Final_Report.md](Speech-Ench-Answers/Phase_7/Phase_7_Final_Report.md), [Seed123/README.md](Speech-Ench-Answers/Phase_7/Seed123/README.md)) isolated the individual contributions of time-domain $L_1$ loss and Multi-Resolution STFT (MR-STFT) loss on the locked 824-utterance VoiceBank-DEMAND test set (two fixed speakers `p232` and `p257`, unbiased sample SD `ddof=1`) across **two independent random seeds (`seed = 42` and `seed = 123`, six controlled runs in total)**. Every run initialized from the exact same official pretrained Demucs `dns48` checkpoint (`dns48-11decc9d8e3f0998.th`, SHA-256 `11decc9d8e3f0998...`) under identical hyperparameters (`lr=5e-5`, `batch_size=16`, `epochs=15`, identical within-seed `767 × 15` batch ordering) and validation-only `best_val_pesq.th` checkpoint selection:
 
-| Condition | Val Ep | PESQ (WB) | STOI | SI-SDR (dB) | DNSMOS OVRL |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| DNS48 Zero-Shot | 0 | `2.5203 ± 0.6261` | `0.9300 ± 0.0639` | `18.2466 ± 2.9808` | `3.1139` |
-| **Exp A: L1 Only** ($L_1$) | 14 | `2.8062 ± 0.6424` | `0.9457 ± 0.0523` | **`18.8113 ± 3.3954`** | `3.1403` |
-| **Exp B: MR-STFT Only** ($0.1 \times \text{MR-STFT}$) | 14 | **`2.9126 ± 0.6366`** | `0.9475 ± 0.0513` | `17.9821 ± 3.3285` | **`3.1949`** |
-| **Exp C: Combined Control** ($L_1 + 0.1 \times \text{MR-STFT}$) | 9 | `2.8776 ± 0.6039` | **`0.9483 ± 0.0505`** | `18.6067 ± 3.3269` | `3.1931` |
-| Historical Phase 3B (Colab L4, Combined) | 14 | `2.9180 ± 0.6487` | `0.9480 ± 0.0507` | `18.3581 ± 3.4079` | `3.1910` |
+| Condition | Seed (Val Ep) | PESQ (WB) | STOI | SI-SDR (dB) | DNSMOS SIG | DNSMOS BAK | DNSMOS OVRL |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| DNS48 Zero-Shot | — (Ep 0) | `2.5203 ± 0.6261` | `0.9300 ± 0.0639` | `18.2466 ± 2.9808` | `3.3718` | `4.0554` | `3.1139` |
+| **L1 Only** ($L_1$) | 42 (Ep 14) | `2.8062 ± 0.6424` | `0.9457 ± 0.0523` | **`18.8113 ± 3.3954`** | `3.4437` | `3.9881` | `3.1403` |
+| **L1 Only** ($L_1$) | 123 (Ep 11) | `2.7794 ± 0.6174` | `0.9454 ± 0.0523` | **`18.8434 ± 3.4971`** | `3.4362` | `3.9884` | `3.1333` |
+| **MR-STFT Only** ($0.1 \times \text{MR-STFT}$) | 42 (Ep 14) | **`2.9126 ± 0.6366`** | `0.9475 ± 0.0513` | `17.9821 ± 3.3285` | **`3.5114`** | `3.9871` | **`3.1949`** |
+| **MR-STFT Only** ($0.1 \times \text{MR-STFT}$) | 123 (Ep 11) | `2.9085 ± 0.6385` | `0.9479 ± 0.0508` | `17.8226 ± 3.4111` | **`3.5110`** | `3.9845` | **`3.1933`** |
+| **Combined Loss** ($L_1 + 0.1 \times \text{MR-STFT}$) | 42 (Ep 9) | `2.8776 ± 0.6039` | **`0.9483 ± 0.0505`** | `18.6067 ± 3.3269` | `3.5048` | `3.9928` | `3.1931` |
+| **Combined Loss** ($L_1 + 0.1 \times \text{MR-STFT}$) | 123 (Ep 11) | **`2.9110 ± 0.6348`** | **`0.9483 ± 0.0501`** | `18.1984 ± 3.4955` | `3.5022` | `3.9841` | `3.1863` |
+| Historical Phase 3B (Colab L4, Combined) | 42 (Ep 14) | `2.9180 ± 0.6487` | `0.9480 ± 0.0507` | `18.3581 ± 3.4079` | `3.5044` | `3.9900` | `3.1910` |
 
-Key findings: MR-STFT drives perceptual quality (PESQ, DNSMOS SIG/OVRL) but degrades SI-SDR below zero-shot (`-0.2645 dB`, $p_{\text{Holm}} = 8.47 \times 10^{-6}$) when used alone; time-domain $L_1$ anchors waveform fidelity (highest SI-SDR `18.8113 dB`); combining both restores `+0.6245 dB` SI-SDR over MR-STFT alone (`93.7%` utterance win rate, $p_{\text{Holm}} = 3.92 \times 10^{-125}$) alongside the highest STOI (`0.9483`). See the updated academic manuscript in [Speech-Ench-Answers/manuscript/](Speech-Ench-Answers/manuscript/) and local checkpoint hashes in [Speech-Ench-Answers/Phase_7/checkpoints_manifest.md](Speech-Ench-Answers/Phase_7/checkpoints_manifest.md).
+**Two-Seed Descriptive Means ± Sample SD (`k = 2`, `ddof = 1`):**
+- **L1 Only:** PESQ `2.7928 ± 0.0190`, STOI `0.9455 ± 0.0002`, SI-SDR **`18.8273 ± 0.0227 dB`** (Rank `#1` in both seeds), DNSMOS OVRL `3.1368 ± 0.0050`.
+- **MR-STFT Only:** PESQ **`2.9106 ± 0.0030`**, STOI `0.9477 ± 0.0003`, SI-SDR `17.9024 ± 0.1128 dB` (**below Zero-Shot in both seeds**: `-0.2645 dB` S42, `-0.4240 dB` S123), DNSMOS OVRL **`3.1941 ± 0.0012`** (Rank `#1` in both seeds).
+- **Combined Loss:** PESQ `2.8943 ± 0.0236` (`2.9110` at matched Ep 11 in Seed 123), STOI **`0.9483 ± 0.0000`** (Rank `#1` in both seeds), SI-SDR `18.4025 ± 0.2887 dB` (`+0.6245 dB` S42 and `+0.3758 dB` S123 recovery over MR-STFT Only), DNSMOS OVRL `3.1897 ± 0.0048`.
+
+See the updated academic manuscript in [Speech-Ench-Answers/manuscript/](Speech-Ench-Answers/manuscript/) and local checkpoint SHA-256 hashes in [Speech-Ench-Answers/Phase_7/checkpoints_manifest.md](Speech-Ench-Answers/Phase_7/checkpoints_manifest.md).

@@ -9,10 +9,11 @@ __pycache__/
 venv/
 env/
 
-# Datasets, audio archives, and checkpoints (stored on Google Drive)
+# Datasets, audio archives, and checkpoints (stored on Google Drive / local disk)
 data/
 data_16k/
 checkpoints/
+/experiments/
 outputs/
 *.wav
 !results/audio_examples/**/*.wav
